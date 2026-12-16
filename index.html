@@ -1,0 +1,2594 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TIMELESS — Часовое медиа</title>
+  <meta name="description" content="TIMELESS — современное специализированное медиа о часовом искусстве: обзоры отечественных и винтажных часов, история заводов, сравнения и редакционные статьи." />
+  <!-- Open Graph для красивых превью ссылок в Telegram и соцсетях -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TIMELESS — Часовое медиа" />
+  <meta property="og:description" content="Инженерная культура, наследие отечественных мануфактур и честный взгляд на механику вне времени." />
+  <meta property="og:image" content="https://i.ibb.co/6cf3LSPs/photo-2026-12-06-16-27-34.jpg" />
+
+  <!-- Google Fonts: Cormorant Garamond & Manrope -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#EFEFC9',
+            creamLight: '#F7F7DE',
+            coffee: '#2F1B1A',
+            burgundy: '#640017',
+            olive: '#5A5E27',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Manrope"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg-cream: #EFEFC9;
+      --bg-card: #F7F7DE;
+      --text-coffee: #2F1B1A;
+      --accent-burgundy: #640017;
+      --accent-olive: #5A5E27;
+    }
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-cream);
+      color: var(--text-coffee);
+    }
+    body {
+      font-family: 'Manrope', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-coffee);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .border-coffee-soft {
+      border-color: rgba(47, 27, 26, 0.14);
+    }
+    .border-coffee-mid {
+      border-color: rgba(47, 27, 26, 0.25);
+    }
+    .drawer-backdrop {
+      transition: opacity 0.28s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .watch-svg-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-burgundy selection:text-creamLight">
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-coffee-soft">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 grid grid-cols-[44px_1fr_44px] items-center gap-2">
+      <!-- Left: 42px Circular Outline Burger Menu Button -->
+      <button
+        id="openDrawerBtn"
+        type="button"
+        aria-label="Открыть меню и фильтры"
+        class="w-[42px] h-[42px] rounded-full flex items-center justify-center border border-coffee-mid text-coffee hover:bg-coffee hover:text-creamLight transition-colors active:scale-95"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+
+      <!-- Center: TIMELESS Logo -->
+      <a href="#top" onclick="event.preventDefault(); resetFilters(); window.scrollTo({ top: 0, behavior: 'smooth' });" class="flex flex-col items-center text-center group">
+        <span class="font-serif text-3xl sm:text-4xl font-bold tracking-[0.14em] leading-none text-coffee group-hover:text-burgundy transition-colors">
+          TIMELESS
+        </span>
+        <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-olive font-semibold mt-0.5">
+          Часовое медиа
+        </span>
+      </a>
+
+      <!-- Right: 42px Circular Burgundy Button with Minimalist Watch-Dial 10:10 SVG -->
+      <button
+        type="button"
+        onclick="goToWeekSpotlight()"
+        title="Часы недели"
+        aria-label="Часы недели"
+        class="relative w-[42px] h-[42px] rounded-full bg-burgundy text-cream flex items-center justify-center shadow-md hover:bg-coffee transition-all active:scale-95 justify-self-end"
+      >
+        <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="13.5" cy="14" r="8.5" stroke="#EFEFC9" stroke-width="1.5"/>
+          <rect x="22" y="12.2" width="2.4" height="3.6" rx="1" fill="#EFEFC9"/>
+          <line x1="13.5" y1="7" x2="13.5" y2="8.8" stroke="#EFEFC9" stroke-width="1.3" stroke-linecap="round"/>
+          <line x1="20.5" y1="14" x2="18.7" y2="14" stroke="#EFEFC9" stroke-width="1.3" stroke-linecap="round"/>
+          <line x1="13.5" y1="21" x2="13.5" y2="19.2" stroke="#EFEFC9" stroke-width="1.3" stroke-linecap="round"/>
+          <line x1="6.5" y1="14" x2="8.3" y2="14" stroke="#EFEFC9" stroke-width="1.3" stroke-linecap="round"/>
+          <line x1="13.5" y1="14" x2="10.2" y2="11.6" stroke="#EFEFC9" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="13.5" y1="14" x2="17.4" y2="10.8" stroke="#EFEFC9" stroke-width="1.3" stroke-linecap="round"/>
+          <circle cx="13.5" cy="14" r="1.1" fill="#EFEFC9"/>
+        </svg>
+        <span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-cream border border-burgundy"></span>
+      </button>
+    </div>
+
+    <!-- Clean Centered 3-Item Top Navigation Bar -->
+    <nav aria-label="Основная навигация" class="border-t border-coffee-soft bg-creamLight/85">
+      <div id="topNavStrip" class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-center gap-2 sm:gap-4">
+        <!-- Populated by JS -->
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== SLIDE-OUT DRAWER ==================== -->
+  <div id="drawerOverlay" class="fixed inset-0 z-50 hidden">
+    <div id="drawerBackdrop" class="drawer-backdrop absolute inset-0 bg-coffee/60 opacity-0" onclick="closeDrawer()"></div>
+    <aside id="drawerPanel" class="drawer-panel relative w-[86vw] max-w-sm h-full bg-cream text-coffee shadow-2xl -translate-x-full flex flex-col justify-between p-6 overflow-y-auto">
+      <div>
+        <!-- Drawer Header -->
+        <!-- Section 2: Фильтры обзоров -->
+        <div class="mt-6 pt-5 border-t border-coffee-soft">
+          <div class="flex items-center justify-between mb-3 px-1">
+            <span class="text-[11px] uppercase tracking-[0.2em] font-bold text-olive">Фильтры обзоров</span>
+          </div>
+    <!-- HERO SWIPE SLIDER (Visible on "Обзоры" without active filters) -->
+    <section id="heroSection" class="pt-5 sm:pt-7 pb-8">
+      <div class="flex items-end justify-between mb-3.5">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.2em] font-bold text-olive">Главное в номере</span>
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold leading-tight mt-0.5">Выбор редакции</h1>
+        </div>
+
+        <!-- Section 1: Разделы -->
+        <div class="mt-5">
+          <div class="text-[11px] uppercase tracking-[0.2em] font-bold text-olive mb-2.5 px-1">Разделы</div>
+          <ul id="drawerNavList" class="space-y-1">
+            <!-- Populated by JS -->
+          </ul>
+        </div>
+
+        <!-- Section 2: Фильтры каталога -->
+        <div class="mt-6 pt-5 border-t border-coffee-soft">
+          <div class="flex items-center justify-between mb-3 px-1">
+            <span class="text-[11px] uppercase tracking-[0.2em] font-bold text-olive">Фильтры каталога</span>
+          </div>
+
+          <!-- Sub-group: Рубрика -->
+          <div class="mb-4">
+            <div class="text-xs font-semibold text-coffee/70 mb-2 px-1">Рубрика</div>
+            <div id="drawerRubricFilters" class="flex flex-wrap gap-1.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Sub-group: Завод / бренд -->
+          <div>
+            <div class="text-xs font-semibold text-coffee/70 mb-2 px-1">Завод / бренд</div>
+            <div id="drawerBrandFilters" class="flex flex-wrap gap-1.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Dedicated Prominent Reset Filters Button -->
+          <div class="mt-4">
+            <button
+              id="drawerResetFiltersBtn"
+              type="button"
+              onclick="resetFilters()"
+              class="w-full py-2.5 px-4 rounded-full text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all border"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span id="drawerResetFiltersLabel">Сбросить фильтры</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Section 3: Спецпроекты -->
+        <div class="mt-6 pt-5 border-t border-coffee-soft">
+          <div class="text-[11px] uppercase tracking-[0.2em] font-bold text-olive mb-2.5 px-1">Спецпроекты</div>
+          <ul id="drawerSpecialList" class="space-y-1">
+            <!-- Populated by JS -->
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 mt-6 border-t border-coffee-soft text-xs text-coffee/70">
+        <p class="font-semibold text-coffee">Объединение TIMELESS</p>
+        <p class="mt-0.5">editorial@timeless-media.ru</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main id="top" class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 pb-16">
+
+    <!-- HERO SWIPE SLIDER (Visible on "Каталог" without active filters) -->
+    <section id="heroSection" class="pt-5 sm:pt-7 pb-8">
+      <div class="flex items-end justify-between mb-3.5">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.2em] font-bold text-olive">Главное в номере</span>
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold leading-tight mt-0.5">Часовая витрина</h1>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="heroPrev" type="button" aria-label="Предыдущий слайд" class="w-10 h-10 rounded-full border border-coffee-mid bg-creamLight flex items-center justify-center hover:bg-coffee hover:text-creamLight transition-colors active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+          </button>
+          <button id="heroNext" type="button" aria-label="Следующий слайд" class="w-10 h-10 rounded-full border border-coffee-mid bg-creamLight flex items-center justify-center hover:bg-coffee hover:text-creamLight transition-colors active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Slider Viewport -->
+      <div id="heroSliderViewport" class="relative overflow-hidden rounded-3xl border border-coffee-soft bg-creamLight shadow-sm touch-pan-y">
+        <div id="heroSliderTrack" class="flex transition-transform duration-500 ease-out">
+          <!-- Populated once by JS for smooth slide transitions -->
+        </div>
+      </div>
+
+      <!-- Dots Indicator -->
+      <div id="heroDots" class="flex items-center justify-center gap-2 mt-4">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- DYNAMIC VIEW CONTAINER -->
+    <div id="dynamicContent">
+      <!-- Rendered dynamically based on active section -->
+    </div>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-coffee text-creamLight mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-creamLight/15">
+        <div>
+          <div class="font-serif text-3xl font-bold tracking-[0.14em]">TIMELESS</div>
+          <p class="text-xs uppercase tracking-[0.22em] text-cream/70 mt-1">Медиа о часовом искусстве</p>
+          <p class="text-sm text-creamLight/80 mt-3 leading-relaxed max-w-sm">
+            Инженерная культура, наследие отечественных мануфактур и честный взгляд на механику вне времени.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-serif text-xl font-semibold mb-3 text-cream">Разделы и спецпроекты</h3>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <button type="button" onclick="setActiveSection('catalog')" class="px-3 py-1.5 rounded-full bg-creamLight/10 hover:bg-burgundy transition-colors">Обзоры</button>
+            <button type="button" onclick="setActiveSection('articles')" class="px-3 py-1.5 rounded-full bg-creamLight/10 hover:bg-burgundy transition-colors">Статьи</button>
+            <button type="button" onclick="setActiveSection('factories')" class="px-3 py-1.5 rounded-full bg-creamLight/10 hover:bg-burgundy transition-colors">История заводов</button>
+            <button type="button" onclick="setActiveSection('compare')" class="px-3 py-1.5 rounded-full bg-creamLight/10 hover:bg-burgundy transition-colors">Сравнение</button>
+            <button type="button" onclick="setActiveSection('about')" class="px-3 py-1.5 rounded-full bg-creamLight/10 hover:bg-burgundy transition-colors">О нас</button>
+          </div>
+        </div>
+        <div>
+          <h3 class="font-serif text-xl font-semibold mb-3 text-cream">Редакция</h3>
+          <p class="text-sm text-creamLight/80">editorial@timeless-media.ru</p>
+          <p class="text-sm text-creamLight/80 mt-1">partners@timeless-media.ru</p>
+          <p class="text-sm text-creamLight/80 mt-1">@timeless_horology</p>
+          <p class="text-xs text-creamLight/60 mt-2">Москва, ул. Часовая, д. 7</p>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-creamLight/60">
+        <span>© 2026 Объединение TIMELESS. Все права защищены.</span>
+        <span>Российская и советская часовая школа</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== WATCH DETAIL MODAL ==================== -->
+  <div id="watchModal" class="fixed inset-0 z-50 hidden items-center justify-center p-0 sm:p-4 bg-coffee/75 backdrop-blur-sm">
+    <div id="watchModalScroll" class="relative w-full h-full sm:h-auto sm:max-h-[92vh] sm:max-w-4xl bg-creamLight sm:rounded-3xl shadow-2xl overflow-y-auto flex flex-col">
+      <!-- Sticky Modal Header -->
+      <div class="sticky top-0 z-20 flex items-center justify-between px-5 py-3.5 bg-creamLight/95 backdrop-blur border-b border-coffee-soft">
+        <div id="modalWatchSubtitle" class="text-xs uppercase tracking-widest font-bold text-olive"></div>
+        <button type="button" onclick="closeWatchModal()" aria-label="Закрыть карточку" class="w-9 h-9 rounded-full border border-coffee-mid flex items-center justify-center hover:bg-coffee hover:text-creamLight transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <!-- Modal Body -->
+      <div id="watchModalBody" class="p-5 sm:p-8 space-y-6">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FULLSCREEN LIGHTBOX ==================== -->
+  <div id="lightboxModal" class="fixed inset-0 z-[60] hidden flex-col items-center justify-center bg-coffee/95 p-4">
+    <div class="w-full max-w-3xl flex items-center justify-between gap-4 text-creamLight mb-3">
+      <span id="lightboxCaption" class="text-xs sm:text-sm uppercase tracking-wider font-semibold"></span>
+      <button type="button" onclick="closeLightbox()" aria-label="Закрыть просмотр" class="w-10 h-10 rounded-full border border-creamLight/30 flex items-center justify-center hover:bg-burgundy transition-colors shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+    </div>
+    <div id="lightboxViewport" class="relative w-full max-w-2xl aspect-square bg-creamLight rounded-3xl overflow-hidden flex items-center justify-center p-3 sm:p-4 shadow-2xl touch-pan-y">
+      <div id="lightboxSvgContainer" class="w-full h-full watch-svg-wrap"></div>
+      <button id="lightboxPrevBtn" type="button" onclick="stepLightbox(-1)" aria-label="Предыдущий ракурс" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-coffee/85 border border-creamLight/30 text-creamLight flex items-center justify-center hover:bg-burgundy transition-colors shadow-lg">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+      </button>
+      <button id="lightboxNextBtn" type="button" onclick="stepLightbox(1)" aria-label="Следующий ракурс" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-coffee/85 border border-creamLight/30 text-creamLight flex items-center justify-center hover:bg-burgundy transition-colors shadow-lg">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+      </button>
+    </div>
+    <div id="lightboxCounter" class="mt-3 text-xs text-creamLight/75 tracking-widest font-semibold"></div>
+  </div>
+
+  <!-- ==================== ARTICLE READER MODAL ==================== -->
+  <div id="articleModal" class="fixed inset-0 z-50 hidden items-center justify-center p-0 sm:p-4 bg-coffee/75 backdrop-blur-sm">
+    <div id="articleModalScroll" class="relative w-full h-full sm:h-auto sm:max-h-[90vh] sm:max-w-3xl bg-creamLight sm:rounded-3xl shadow-2xl overflow-y-auto">
+      <div class="sticky top-0 z-20 flex items-center justify-between px-5 py-3.5 bg-creamLight/95 backdrop-blur border-b border-coffee-soft">
+        <span class="text-xs uppercase tracking-widest font-bold text-burgundy">Редакционная статья</span>
+        <button type="button" onclick="closeArticleModal()" aria-label="Закрыть статью" class="w-9 h-9 rounded-full border border-coffee-mid flex items-center justify-center hover:bg-coffee hover:text-creamLight transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <article id="articleModalBody" class="p-6 sm:p-10 space-y-5">
+        <!-- Populated by JS -->
+      </article>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. DATA: NAV, FILTERS, 7 WATCHES, FACTORIES, COMPARISONS, ARTICLES, WEEK DAYS
+    // =========================================================================
+
+    const TOP_NAV = [
+      { id: 'catalog', label: 'Обзоры', count: '7' },
+      { id: 'articles', label: 'Статьи', count: '4' },
+      { id: 'about', label: 'О нас', count: null },
+    ];
+
+    const SPECIAL_NAV = [
+      { id: 'factories', label: 'История заводов', count: '4' },
+      { id: 'compare', label: 'Сравнение новых и старых часов', count: '3' },
+    ];
+
+    const RUBRIC_FILTERS = [
+      { id: 'all', label: 'Все модели' },
+      { id: 'week', label: 'Часы недели' },
+      { id: 'past', label: 'Часы из прошлого' },
+      { id: 'modern', label: 'Современные часы' },
+    ];
+
+    const BRAND_FILTERS = [
+      { id: 'all', label: 'Все бренды' },
+      { id: 'Восток', label: 'Восток' },
+      { id: 'Ракета', label: 'Ракета' },
+      { id: 'Слава', label: 'Слава' },
+      { id: 'Кристалл', label: 'Кристалл' },
+      { id: 'Электроника', label: 'Электроника' },
+    ];
+
+    const WATCHES = [
+      {
+        id: 'amfibiya-puzyr',
+        svgKey: 'amfibiya',
+        brand: 'Восток',
+        factory: 'Чистопольский часовой завод «Восток»',
+        title: 'Восток Амфибия «Пузырь» 2416Б',
+        shortTitle: 'Амфибия «Пузырь» 2416Б',
+        year: 'Современная серия',
+        rubrics: ['week', 'modern'],
+        tags: ['#ЧасыНедели', '#СовременныеЧасы'],
+        lead: 'Современное продолжение легендарной подводной серии на 31 рубиновом камне с автоподзаводом, изображением водолаза и водозащитой 20 АТМ.',
+        angles: [
+          'В фирменной коробке с паспортом «Амфибия»',
+          'Крупный план циферблата с водолазом и чёрным безелем',
+          'Профиль корпуса «бочка» и кожаный ремешок с белой строчкой',
+          'Задняя крышка с гравировкой «Водонепроницаемые 200 м»',
+        ],
+        specs: [
+          { label: 'Механизм', value: '2416Б, автоподзавод, 31 рубиновый камень' },
+          { label: 'Частота баланса', value: '19 800 полуколебаний/час' },
+          { label: 'Водонепроницаемость', value: '20 АТМ (200 м)' },
+          { label: 'Запас хода', value: 'Не менее 31 часа' },
+          { label: 'Суточный ход', value: 'От −20 до +60 сек/сут (при 20 ± 5 °C)' },
+          { label: 'Корпус', value: 'Нержавеющая сталь, подвижный чёрный безель 10–50' },
+          { label: 'Усложнения', value: 'Календарь мгновенного действия на «3 часа», люминофор' },
+          { label: 'Комплектация', value: 'Кожаный ремешок с белой строчкой, фирменная коробка и документы' },
+        ],
+        paragraphs: [
+          'Амфибия «Пузырь» — современное продолжение одной из самых известных отечественных часовых серий. Представленный экземпляр выпущен на Чистопольском часовом заводе «Восток», а история «Амфибии» всегда была связана с суровыми испытаниями. Еще во времена разработки конструкции часы проверяли в условиях, максимально приближенных к реальной эксплуатации. Один из известных эпизодов связан с учениями военно-морского флота. Во время тренировочной операции на глубине около 140 метров экипаж подводной лодки и спасательная группа использовали часы «Амфибия» как штатный прибор контроля времени. После завершения работ механизм продолжал функционировать без отклонений, подтверждая надежность конструкции, которая и принесла этой модели широкую известность.',
+          'В основе часов работает надежный механизм 2416Б, работающий на 31 рубиновом камне. Он оснащен системой автоматического подзавода, центральной секундной стрелкой, противоударной защитой баланса и календарем мгновенного действия. Баланс совершает 19800 полуколебаний в час, обеспечивая стабильную работу механизма. Водонепроницаемость до 20 АТМ позволяет уверенно использовать часы в самых разных условиях, не ограничивая себя в повседневной активности. Точность хода при температуре 20 ± 5 °C составляет от −20 до +60 секунд в сутки. Полного завода пружины достаточно для автономной работы часов в течение не менее 31 часа.',
+          'Корпус часов изготовлен из нержавеющей стали с особой обработкой, придающей ему выразительный внешний вид и практичность, характерные для коллекции «Командирские». Модель оснащена подвижным безелем чёрного цвета с контрастной белой шкалой от 10 до 50 и чёткими насечками. Глубокий чёрный циферблат украшен изображением водолаза — одним из самых узнаваемых символов коллекции «Амфибия». Золотистые часовые метки с белыми вставками и круглые индексы, покрытые люминесцентным составом, обеспечивают хорошую читаемость показаний даже в условиях недостаточного освещения. Окошко календаря с индикацией даты расположено у отметки «3 часа». Центральные золотистые часовая и минутная стрелки отличаются крупным размером и оснащены люминесцентными вставками, благодаря которым время легко считывается в темноте. Тонкая секундная стрелка белого цвета дополняет композицию аккуратным круглым люминесцентным наконечником.',
+          'Дополняет модель ремешок черного цвета с белой строчкой из натуральной кожи. Он подчеркивает их функциональную направленность, а натуральная кожа способствует комфортной носке. Вместе с часами идут: фирменная коробка и документы.',
+        ],
+      },
+      {
+        id: 'komandirskie-2426-12',
+        svgKey: 'komandirskie-gmt',
+        brand: 'Восток',
+        factory: 'Чистопольский часовой завод «Восток»',
+        title: 'Восток Командирские 2426.12 (GMT 24 часа)',
+        shortTitle: 'Командирские 2426.12',
+        year: 'Современная серия',
+        rubrics: ['modern'],
+        tags: ['#СовременныеЧасы'],
+        lead: 'Функциональный рабочий инструмент на 32 рубиновых камнях с боковой секундной стрелкой, 24-часовым безелем, ярко-красной суточной стрелкой и водозащитой 20 АТМ.',
+        angles: [
+          'В фирменной красной коробке «Командирские» с документами',
+          'Крупный план циферблата с красной 24-часовой стрелкой и 24-часовым безелем',
+          'Горизонтальный профиль корпуса на стальном браслете с отражением',
+          'Задняя крышка из стали с гравировкой «Водонепроницаемые 200M»',
+        ],
+        specs: [
+          { label: 'Механизм', value: '2426.12, автоподзавод, 32 рубиновых камня' },
+          { label: 'Индикация', value: 'Боковая секундная стрелка (9–11 ч) и красная 24-часовая стрелка' },
+          { label: 'Частота баланса', value: '19 800 полуколебаний/час' },
+          { label: 'Водонепроницаемость', value: '20 АТМ (200 м)' },
+          { label: 'Запас хода', value: 'Не менее 31 часа' },
+          { label: 'Суточный ход', value: 'От −20 до +60 сек/сут (при 20 ± 5 °C)' },
+          { label: 'Безель', value: 'Вращающийся чёрный с 24-часовой шкалой (02–24)' },
+          { label: 'Комплектация', value: 'Стальной браслет с крупными звеньями, фирменная коробка и документы' },
+        ],
+        paragraphs: [
+          '«Командирские» от Чистопольского часового завода — это знакомая классика, переосмысленная под современный темп жизни. Модель задумана как функциональный, рабочий инструмент. За суровым оформлением стоит безотказная механика: надежный калибр, высокая читаемость, абсолютная техническая база. В оформлении нет ничего лишнего — только инженерная логика, проверенная временем и условиями эксплуатации.',
+          'Внутри часов работает механизм 2426.12, на 32 рубиновых камнях. Конструкция оснащена: боковой секундной стрелкой, автоподзаводом и дополнительной 24-х часовой стрелкой — в совокупности этот набор делает часы по-настоящему практичными. Частота 19800 полуколебаний /час. Присутствуют противоударное устройство узла баланса и водонепроницаемость в 20 АТМ, поэтому можно не бояться использовать часы на максимум каждый день. Суточный ход при температуре 20 ± 5 °C в пределах -20…+60 сек/сут. Запас хода от одного полного завода пружины не менее 31 часа.',
+          'Корпус выполнен из нержавеющей стали и имеет характерное для «Командирских» оформление. Вращающийся безель черного цвета оснащен 24-часовой шкалой с крупной оцифровкой арабскими цифрами и точечными метками белого оттенка. Циферблат глубокого черного цвета сочетает арабские цифры от «1 до 12» часов с круглыми индексами, заполненными люминофором. Крупные часовая и минутная стрелки также имеют люминесцентные вставки по центру — благодаря этому разметка и стрелки уверенно читаются на контрастном фоне даже в темное время суток. На позиции между «9» и «11» часами вынесена отдельная шкала секундной стрелки: эта деталь придает циферблату динамику и визуальную выразительность. Дополнительная суточная стрелка ярко-красного цвета позволяет одновременно считывать время в двух часовых поясах или контролировать время суток. Это особенно удобно в путешествиях, командировках или при работе с несколькими временными зонами.',
+          'Завершает образ стальной браслет с крупными звеньями. Металл образует визуальный тандем с расширенным функционалом модели, а сама конструкция добавляет прочности и адаптируется под запястье, делая ежедневную носку по-настоящему комфортной. В комплект входят: фирменная коробка и документы.',
+        ],
+      },
+      {
+        id: 'komandirskie-2415-12',
+        svgKey: 'komandirskie',
+        brand: 'Восток',
+        factory: 'Чистопольский часовой завод «Восток»',
+        title: 'Восток Командирские 2415.12 с боковой секундной стрелкой',
+        shortTitle: 'Командирские 2415.12',
+        year: 'Современная серия',
+        rubrics: ['modern'],
+        tags: ['#СовременныеЧасы'],
+        lead: 'Классическая конструкция «Командирских» на 31 камне с дополнительной 24-часовой разметкой, ярко-красной боковой секундой и стальным браслетом.',
+        angles: [
+          'В фирменной чёрной коробке с паспортом «Командирские»',
+          'Крупный план циферблата с красной боковой секундой и 24-часовой разметкой',
+          'Горизонтальный ракурс на стальном браслете с отражением',
+          'Задняя крышка с гравировкой «Водонепроницаемые 100 м»',
+        ],
+        specs: [
+          { label: 'Механизм', value: '2415.12, автоподзавод, 31 рубиновый камень' },
+          { label: 'Частота баланса', value: '19 800 полуколебаний/час' },
+          { label: 'Водонепроницаемость', value: '10 АТМ (100 м)' },
+          { label: 'Запас хода', value: 'Не менее 33 часов' },
+          { label: 'Суточный ход', value: 'От −20 до +60 сек/сут (при 20 ± 5 °C)' },
+          { label: 'Корпус', value: 'Нержавеющая сталь, подвижный безель с чёрной минутной шкалой' },
+          { label: 'Особенности', value: 'Боковая красная секундная стрелка, дополнительная 24-часовая шкала' },
+          { label: 'Комплектация', value: 'Стальной браслет с крупными звеньями, фирменная коробка и документы' },
+        ],
+        paragraphs: [
+          'Серия «Командирские» давно стала одной из визитных карточек Чистопольского часового завода. Несмотря на появление множества современных моделей, механические часы «Восток» по-прежнему сохраняют собственный стиль, который формировался десятилетиями. Эта модель является хорошим примером того, как классическая конструкция может выглядеть актуально и сегодня.',
+          'Внутри расположен механизм 2415.12 на 31 рубиновом камне. Он включает в себя: боковую секундную стрелку и автоподзавод. Частота колебания баланса составляет 19800 полуколебаний /час. Также присутствуют противоударное устройство узла баланса и водонепроницаемость в 10 АТМ — можно не бояться использовать часы на максимум каждый день. Суточный ход при температуре 20 ± 5 °C находится в пределах -20…+60 сек/сут. А запаса хода от одного полного завода пружины хватает не менее, чем на 33 часа непрерывной работы.',
+          'Корпус модели, изготовленный из нержавеющей стали, демонстрирует классическую для линейки «Командирские» практичность. В конструкции предусмотрен подвижный безель с рельефной минутной шкалой черного цвета. Нулевая отметка (треугольник) заполнена люминесцентным составом, обеспечивающим надежную ориентацию. Циферблат насыщенного черного оттенка с полной оцифровкой арабскими цифрами и дополнительными индексами с люминофором гарантирует отличную читаемость в условиях недостаточного освещения. Главная особенность заключается в дополнительной 24-часовой индикации, которая помогает решить конкретную задачу, когда 12-часовой формат создает неоднозначность. Центральные стрелки, часовая и минутная, оснащены люминесцентными вставками, а вынесенная на отдельную шкалу секундная стрелка ярко-красного цвета придает циферблату особую динамику.',
+          'Завершает комплект стальной браслет с крупными звеньями. Он усиливает конструкцию и надежно облегает запястье, поэтому часы удобно носить каждый день. Вместе с часами идут: фирменная коробка и документы.',
+        ],
+      },
+      {
+        id: 'slava-2428',
+        svgKey: 'slava',
+        brand: 'Слава',
+        factory: 'Второй Московский часовой завод «Слава»',
+        title: 'Слава 26 камней (калибр 2428)',
+        shortTitle: 'Слава 26 камней',
+        year: 'СССР • 1980-е',
+        rubrics: ['past'],
+        tags: ['#ЧасыИзПрошлого'],
+        lead: '«Рабочая лошадка» отечественной механической школы ручной сборки на 26 рубиновых камнях с двойным календарём мгновенного действия.',
+        angles: [
+          'Общий вид на дымчато-сером кожаном ремешке ручной работы',
+          'Ракурс корпуса и серебристого циферблата с двойным календарём',
+          'Горизонтальный ракурс часов на зеркальной поверхности',
+          'Крупный план циферблата, арабской оцифровки и красной секундной стрелки',
+        ],
+        specs: [
+          { label: 'Механизм', value: '2428 (ручной завод, 26 рубиновых камней)' },
+          { label: 'Толщина калибра', value: '3,2 мм' },
+          { label: 'Запас хода', value: 'Не менее 42 часов' },
+          { label: 'Период колебаний', value: '0,4 секунды' },
+          { label: 'Суточный ход', value: 'От −20 до +40 сек/сут (при 20 ± 5 °C)' },
+          { label: 'Календарь', value: 'Двойной мгновенного действия на «3 часа» (кириллица)' },
+          { label: 'Корпус', value: 'Хромированный, задняя крышка из нержавеющей стали' },
+          { label: 'Ремешок', value: 'Натуральная кожа дымчато-серого оттенка (ручная работа)' },
+        ],
+        paragraphs: [
+          'Часы «Слава» по праву считаются одной из самых узнаваемых и востребованных моделей советской механической школы. Их заслуженная репутация строилась на надёжности, точности и выносливости, что обеспечивало им устойчивую популярность среди самых разных слоёв населения. Модель 2428 стала настоящей «рабочей лошадкой» отечественного часового производства, она удачно совмещала качество, продуманную функциональность и демократичную цену.',
+          'В основе модели работает механизм 2428 (ручной сборки) на 26 рубиновых камнях. Искусственно выращенные рубиновые камни установлены в опорных узлах, что позволяет сократить трение и предотвратить преждевременный износ деталей. Толщина калибра составляет 3,2 мм, а запаса хода от полной заводки достаточно как минимум на 42 часа. Баланс совершает колебания с периодом 0,4 секунды. Среднесуточное отклонение в диапазоне температур 20±5°C укладывается в интервал от –20 до +40 секунд. Механизм дополнен двойным календарём мгновенного действия.',
+          'Хромированный корпус и задняя крышка из нержавеющей стали придают корпусу блеск и усиливают защиту. Циферблат у модели светлого оттенка с серебристым отливом. Оцифровка выполнена с помощью черных арабских цифр. Минутная шкала также черного цвета расположена по внешнему краю циферблата, каждое 5-е деление более утолщено для лучшей видимости. На «3 часа» расположен двойной календарь мгновенного действия с черной окантовкой. Центральные часовая и минутная стрелки черного цвета, а секундная — утонченная, красного цвета.',
+          'Часы комплектуются ремешком ручной работы из качественной натуральной кожи дымчато-серого оттенка, благодаря чему комфортно сидят на руке.',
+        ],
+      },
+      {
+        id: 'elektronika-52',
+        svgKey: 'elektronika',
+        brand: 'Электроника',
+        factory: 'ЧП «ТехноЧас» (Минск, Беларусь)',
+        title: 'Электроника-52',
+        shortTitle: 'Электроника-52',
+        year: 'Минск • 2019',
+        rubrics: ['modern'],
+        tags: ['#СовременныеЧасы'],
+        lead: 'Современный выпуск 2019 года по мотивам легендарной серии «Электроника»: латунный корпус, точность хода ±0,5 сек/сут и полный набор цифровых функций.',
+        angles: [
+          'На стальном браслете с оригинальным паспортом «ТехноЧас»',
+          'Крупный план циферблата и цифрового дисплея',
+          'Горизонтальный ракурс корпуса и браслета с отражением',
+          'Задняя крышка из нержавеющей стали на фоне инструкции',
+        ],
+        specs: [
+          { label: 'Механизм', value: 'Электронный кварцевый блок 52' },
+          { label: 'Год выпуска', value: 'Март 2019 года (современное производство, Минск)' },
+          { label: 'Точность хода', value: '±0,5 сек/сут' },
+          { label: 'Автономность', value: 'Не менее 1 года от одного элемента питания' },
+          { label: 'Рабочие температуры', value: 'От +1 до +45 °C' },
+          { label: 'Корпус', value: 'Латунь с защитным покрытием' },
+          { label: 'Функции', value: 'Индикация времени, календарь, секундомер, подсветка, будильник' },
+          { label: 'Комплектация', value: 'Металлический браслет, паспорт ЧП «ТехноЧас»' },
+        ],
+        paragraphs: [
+          'Модель «Электроника-52», выпущенная в марте 2019 года, является настоящим раритетом для тех, кто дорожит духом советской эпохи, но и не отстает от современных технологий. Её лаконичный дизайн не теряет актуальности и сегодня, а надёжная электронная начинка обеспечивает неизменно точный ход. Эта модель относится к легендарной серии «Электроника», которая в своё время стала настоящим технологическим прорывом и до сих пор остаётся узнаваемой.',
+          'Серия «Электроника» вошла в историю как одна из первых советских наручных часов с электронным дисплеем. Для конца 1970-х и начала 1980-х годов подобные технологии выглядели действительно современно и производили сильное впечатление. Точность хода модели достигает ±0,5 секунды, что даже сегодня остаётся достойным показателем для электронных часов. Автономность работы от одного элемента питания составляет не менее года. Диапазон рабочих температур находится в пределах от 1 до 45 градусов.',
+          'Корпус часов изготовлен из латуни. Это придаёт им яркий блеск и защиту от мелких царапин, делая часы не только практичным аксессуаром, но и настоящим украшением на запястье. Серый циферблат с оранжевыми вставками и надписями прекрасно соединяется с корпусом, создавая гармоничное сочетание. Белые вспомогательные надписи хорошо читаются на контрастном фоне и делают дизайн выразительным. Часы сохранили весь функционал классики: календарь, секундомер, подсветку и будильник.',
+          'Часы комплектуются современным металлическим браслетом и паспортом, подтверждающим оригинальность и ценность данной модели.',
+        ],
+      },
+      {
+        id: 'raketa-military',
+        svgKey: 'raketa',
+        brand: 'Ракета',
+        factory: 'Петродворцовый часовой завод «Ракета»',
+        title: 'Ракета «Милитари»',
+        shortTitle: 'Ракета «Милитари»',
+        year: 'СССР • 1980-е',
+        rubrics: ['past'],
+        tags: ['#ЧасыИзПрошлого'],
+        lead: 'Лаконичная советская классика из Петродворца: контрастный чёрный циферблат с белой геометрической разметкой, проверенный калибр 2609.НА и строгий корпус-подушка.',
+        angles: [
+          'Общий вид «Ракеты Милитари» на чёрном кожаном ремешке',
+          'Крупный план чёрного циферблата с контрастными белыми метками',
+          'Горизонтальный ракурс корпуса на зеркальной поверхности',
+          'Гладкая задняя крышка из нержавеющей стали и кожаный ремешок',
+        ],
+        specs: [
+          { label: 'Механизм', value: '2609.НА (ручной завод, 19 рубиновых камней)' },
+          { label: 'Запас хода', value: 'Не менее 42 часов' },
+          { label: 'Противоударное устройство', value: 'Оси баланса' },
+          { label: 'Корпус', value: 'Хромированный корпус-подушка, задняя крышка из стали' },
+          { label: 'Циферблат', value: 'Матовый чёрный с контрастными белыми метками и минутной шкалой' },
+          { label: 'Стрелки', value: 'Прямые белые часовая, минутная и центральная секундная' },
+          { label: 'Ремешок', value: 'Чёрная натуральная кожа со светлой прошивкой у ушек' },
+        ],
+        paragraphs: [
+          '«Ракета Милитари» — выразительный пример утилитарного дизайна Петродворцового часового завода 1980-х годов. В этой модели нет декоративных излишеств и сложных шкал: всё подчинено мгновенной читаемости и строгому, собранному силуэту.',
+          'В основе часов работает легендарный механизм 2609.НА на 19 рубиновых камнях с ручным заводом и противоударным устройством оси баланса. Этот калибр прославился как один из самых выносливых и неприхотливых в советской часовой школе, обеспечивая стабильный ход и запас работы не менее 42 часов.',
+          'Глубокий чёрный циферблат сочетает чёткую минутную разметку по внешнему краю, крупные прямоугольные часовые метки с двойным индексом на «12 часах» и контрастные белые стрелки. Вся композиция считывается с первого взгляда под любым углом, а скруглённый хромированный корпус с выпуклым стеклом мягко садится на запястье.',
+          'Завершает образ чёрный ремешок из натуральной кожи со светлыми стежками у крепления корпуса. Благодаря сдержанной монохромной палитре «Ракета Милитари» легко вписывается в современный повседневный гардероб, сохраняя подлинный характер винтажной советской механики.',
+        ],
+      },
+      {
+        id: 'kristall-classic',
+        svgKey: 'kristall',
+        brand: 'Кристалл',
+        factory: 'Марка «Кристалл» · современный стальной корпус',
+        title: 'Кристалл в современном корпусе',
+        shortTitle: 'Кристалл в современном корпусе',
+        year: 'Винтажный механизм · современный корпус',
+        rubrics: ['past', 'modern'],
+        tags: ['#ЧасыИзПрошлого', '#СовременныеЧасы'],
+        lead: 'Встреча эпох: винтажная советская механика ручного завода с малой секундной стрелкой на «6 часах», белым циферблатом с курсивными цифрами и новым стальным корпусом с прозрачной крышкой.',
+        angles: [
+          'Общий вид на коричневом кожаном ремешке с контрастной строчкой',
+          'Крупный план белого циферблата с курсивной оцифровкой и малой секундой',
+          'Горизонтальный ракурс полированного стального корпуса с отражением',
+          'Прозрачная задняя крышка с открытым винтажным механизмом ручного завода',
+        ],
+        specs: [
+          { label: 'Механизм', value: 'Винтажный механический калибр с ручным заводом (18 камней)' },
+          { label: 'Индикация', value: 'Центральные часовая и минутная стрелки, малая секунда на «6 часах»' },
+          { label: 'Корпус', value: 'Современный полированный корпус из нержавеющей стали' },
+          { label: 'Задняя крышка', value: 'Прозрачная (демонстрирует работу механизма)' },
+          { label: 'Циферблат', value: 'Белый с чёрными курсивными арабскими цифрами и минутной шкалой' },
+          { label: 'Ремешок', value: 'Натуральная кожа коричневого оттенка со светлой строчкой' },
+        ],
+        paragraphs: [
+          '«Кристалл в современном корпусе» — редкий пример бережного диалога прошлого и настоящего. Модель объединяет подлинную винтажную механику советской эпохи с новым полированным стальным корпусом, адаптированным под комфортную ежедневную носку на запястье.',
+          'Белый циферблат выполнен в лучших традициях классических карманных и костюмных часов прошлого века: изящные наклонные арабские цифры, тонкая внешняя минутная шкала, каллиграфическая подпись «Кристалл» под отметкой «12» и отдельная шкала малой секундной стрелки на «6 часах». Тёмные стрелки классической формы чётко выделяются на светлом фоне.',
+          'Главная техническая изюминка скрыта на оборотной стороне: прозрачная задняя крышка открывает полный обзор на крупный винтажный механизм ручного завода с декорированными мостами, зубчатой передачей и мерно колеблющимся балансом. Это позволяет буквально наблюдать за живой механикой в работе.',
+          'Коричневый кожаный ремешок с мягкой фактурой и контрастной светлой прошивкой завершает тёплый, интеллигентный образ модели — такие часы одинаково органично смотрятся и как предмет коллекции, и как выразительный аксессуар на каждый день.',
+        ],
+      },
+    ];
+
+    const HERO_IDS = ['amfibiya-puzyr', 'komandirskie-2426-12', 'slava-2428'];
+
+    const WEEK_DAYS = [
+      {
+        day: 'День 1',
+        title: 'Легенда глубины 140 метров',
+        text: 'Во время военно-морских учений экипаж подводной лодки и спасательная группа использовали «Амфибию» как штатный прибор контроля времени на глубине около 140 метров. После подъёма механизм продолжил идти без малейших отклонений.',
+      },
+      {
+        day: 'День 2',
+        title: 'Секрет герметичности «бочки»',
+        text: 'В отличие от классических дайверов с жёсткой резьбой, задняя крышка «Амфибии» прижимается отдельным резьбовым кольцом: с ростом давления воды корпус сам ещё плотнее сжимает резиновую прокладку.',
+      },
+      {
+        day: 'День 3',
+        title: 'Калибр 2416Б изнутри',
+        text: '31 рубиновый камень, частота 19 800 пк/ч, противоударный баланс и ротор автоподзавода на реверсивных муфтах. Запас хода — не менее 31 часа, а ремонтопригодность механизма легендарна.',
+      },
+      {
+        day: 'День 4',
+        title: 'Символика «Пузыря» и водолаза',
+        text: 'Выпуклое оргстекло, получившее прозвище «пузырь», деформируется под давлением и уплотняет посадку. А силуэт водолаза на глубоком чёрном циферблате стал главным узнаваемым кодом Чистополя.',
+      },
+      {
+        day: 'День 5',
+        title: 'Как носить «Амфибию» сегодня',
+        text: 'Чёрный кожаный ремешок с контрастной белой строчкой переводит суровый морской инструмент в повседневный кэжуал. Часы одинаково гармонично смотрятся с денимом, трикотажем и полевой курткой.',
+      },
+    ];
+
+    const FACTORIES = [
+      {
+        id: 'vostok',
+        name: 'Чистопольский часовой завод «Восток»',
+        founded: '1942 год • Чистополь, Татарстан',
+        badge: 'Легенда дайверов и армии',
+        summary: 'Эвакуированный из Москвы в годы войны завод стал колыбелью прецизионной «Волны», армейских «Командирских» и глубоководной «Амфибии».',
+        highlights: ['Калибр 2809А («Волна»)', 'Водозащита 200 м собственной конструкции', 'Полный цикл производства механизмов'],
+      },
+      {
+        id: 'raketa',
+        name: 'Петродворцовый часовой завод «Ракета»',
+        founded: '1721 год • Петергоф',
+        badge: 'Старейшее предприятие России',
+        summary: 'Основанный Петром I как гранильная фабрика, завод в XX веке выпустил миллионы надёжных калибров 2609.НА и прославился лаконичными моделями в стиле «Милитари», «Вечным календарём» и полярными 24-часовыми часами.',
+        highlights: ['Собственное производство спиралей баланса', '24-часовые часы для полярников', 'Надёжный калибр 2609.НА и дизайн 1970–80-х'],
+      },
+      {
+        id: 'slava',
+        name: 'Второй Московский часовой завод «Слава»',
+        founded: '1924 год • Москва',
+        badge: 'Инженерия двух барабанов',
+        summary: 'Подарил стране семейство калибров 24xx с двумя заводными барабанами — редкое решение для массовых часов, обеспечивавшее стабильный крутящий момент и высокий запас хода.',
+        highlights: ['Два заводных барабана в калибре 2428', 'Мгновенный двойной календарь', 'Культовые корпуса «телевизор» и «холодильник»'],
+      },
+      {
+        id: 'chaika-uglich',
+        name: 'Угличский часовой завод «Чайка»',
+        founded: '1937 год • Углич',
+        badge: 'Искусство миниатюрной механики',
+        summary: 'Уникальная специализация на сверхмалых женских калибрах (включая 1601А) и ювелирных часах-браслетах с ростовской финифтью, сканью и секретными откидными крышками.',
+        highlights: ['Калибр 1601А на 17 камнях', 'Ручная эмалевая роспись (финифть)', 'Часы-кулоны, кольца и браслеты'],
+      },
+    ];
+
+    const COMPARISONS = [
+      {
+        id: 'cmp-amfibiya',
+        title: 'Амфибия СССР (1980-е) vs Амфибия «Пузырь» 2416Б',
+        factory: 'ЧЧЗ «Восток»',
+        verdict: 'Инженерный принцип герметичности не изменился за полвека: современная модель сохранила купольное стекло и прижимное кольцо, но добавила автоподзавод на 31 камне и улучшенную читаемость.',
+        rows: [
+          ['Калибр', '2409 / 2414 (ручной завод, 17 камней)', '2416Б (автоподзавод, 31 камень)'],
+          ['Водозащита', '200 м (20 АТМ)', '200 м (20 АТМ)'],
+          ['Безель', 'Хромированная латунь, двусторонний', 'Чёрная вставка с контрастной шкалой 10–50'],
+          ['Люминофор', 'Классический состав 1980-х', 'Современный яркий люминофор на метках и стрелках'],
+          ['Ремешок', 'Металлический штампованный браслет', 'Натуральная чёрная кожа с белой строчкой'],
+        ],
+      },
+      {
+        id: 'cmp-komandirskie',
+        title: 'Командирские 2415.12 vs Командирские 2426.12 GMT',
+        factory: 'ЧЧЗ «Восток»',
+        verdict: 'Обе модели построены на единой выносливой архитектуре с боковой секундой, но 2426.12 превращает классику в полноценный дорожный инструмент с двумя часовыми поясами и двойным запасом водозащиты.',
+        rows: [
+          ['Калибр', '2415.12 (31 камень)', '2426.12 (32 камня, GMT)'],
+          ['Суточная индикация', 'Внутренняя 24-часовая разметка', 'Отдельная красная 24-часовая стрелка + 24-ч безель'],
+          ['Водозащита', '10 АТМ (100 м)', '20 АТМ (200 м)'],
+          ['Запас хода', 'Не менее 33 часов', 'Не менее 31 часа'],
+          ['Характер', 'Городская классика на каждый день', 'Путешествия, командировки и экспедиции'],
+        ],
+      },
+      {
+        id: 'cmp-dress',
+        title: 'Слава 2428 (СССР) vs Кристалл в современном корпусе',
+        factory: 'Винтажная классика и реставрация',
+        verdict: 'Советская «Слава» — цельный серийный экземпляр 1980-х с двойным календарём и двумя барабанами, тогда как «Кристалл в современном корпусе» дарит вторую жизнь винтажной механике с малой секундой в новом стальном корпусе с прозрачной крышкой.',
+        rows: [
+          ['Тип завода', 'Ручной завод (26 камней, 2 барабана)', 'Ручной завод (винтажный калибр на 18 камнях)'],
+          ['Главный акцент', 'Двойной календарь на кириллице', 'Малая секундная стрелка на «6 часах» и прозрачная крышка'],
+          ['Циферблат', 'Серебристый с прямыми арабскими цифрами', 'Белый с курсивными арабскими цифрами'],
+          ['Корпус', 'Хромированный со стальной крышкой', 'Современная нержавеющая сталь, прозрачная крышка'],
+          ['Ремешок', 'Дымчато-серая кожа ручной работы', 'Коричневая кожа с контрастной строчкой'],
+        ],
+      },
+    ];
+
+    const ARTICLES = [
+      {
+        id: 'art-volna',
+        tag: '#ЧАСЫИЗПРОШЛОГО · #ИСТОРИЯЗАВОДОВ',
+        shortTag: 'История и механика',
+        readTime: '6 мин чтения',
+        featured: true,
+        coverSvgKey: 'volna-slide-1',
+        title: 'Революция точности: как в Чистополе создали часы «Волна»',
+        excerpt: 'История прецизионного калибра 5ЧН-1М (2809А) на 22 рубиновых камнях, который вывел Чистопольский завод на мировой уровень точности в конце 1950-х.',
+        blocks: [
+          {
+            type: 'p',
+            text: 'В конце 1950-х годов советская часовая промышленность переживала небывалый подъём. Часовые заводы активно внедряли новые механизмы, наращивали экспорт и регулярно завоёвывали высшие награды на международных выставках. И именно тогда на Чистопольском часовом заводе создали модель «Волна» — она вошла в историю отечественного часового дела как одна из самых точных и редких.',
+          },
+          { type: 'h3', text: 'Чистопольский прорыв 1957 года' },
+          {
+            type: 'p',
+            text: 'Предприятие, эвакуированное в годы войны из Москвы, к середине 1950-х годов набрало мощь и было готово к смелым экспериментам. В 1957 году завод освоил выпуск целой линейки прецизионных часов: К-28 «Восток», «Мир», «Сатурн» и «Космос». А «Волна» стала одной из первых моделей этой новой прецизионной линейки.',
+          },
+          {
+            type: 'image',
+            svgKey: 'volna-factory',
+            caption: 'Сборка часов в цехе Чистопольского часового завода',
+          },
+          {
+            type: 'p',
+            text: 'Она создавалась для тех, кто ценил точность и был готов за нее платить. Именно модели вроде «Волна», «Мир» и их аналоги заложили основу репутации Чистополя как одного из ключевых часовых центров страны. Успех этих часов напрямую отразился на экспортных показателях: поставки продукции Чистопольского завода за рубеж впоследствии увеличились в семь раз.',
+          },
+          { type: 'h3', text: 'Секрет точности' },
+          {
+            type: 'p',
+            text: 'Главная особенность «Волны» скрывалась внутри. В основе модели работает механизм 5ЧН-1М (он же 2809А) на 22 рубиновых камнях. Заявленная точность впечатляет даже по современным меркам. Средний суточный ход составлял от -5 до +10 секунд, а в идеальных условиях механизм мог показывать отклонение всего в ±4 секунды в сутки. Для сравнения: обычные советские наручные часы той эпохи допускали от −45 до +60 секунд в сутки.',
+          },
+          {
+            type: 'p',
+            text: 'Такой результат достигался несколькими способами:',
+          },
+          {
+            type: 'list',
+            items: [
+              'Во-первых, волосок (спираль баланса) делали из специального сплава с низким температурным коэффициентом — это устраняло одну из главных причин суточных отклонений хода, характерную для обычных часов.',
+            ],
+          },
+          {
+            type: 'image',
+            svgKey: 'volna-catalog',
+            caption: 'Страница с механизмом 5ЧН-1М из каталога Виноградова',
+          },
+          {
+            type: 'list',
+            items: [
+              'Во-вторых, каждый механизм проходил дополнительную аттестацию — в прецизионную серию попадали только те экземпляры, которые соответствовали строгим параметрам точности.',
+              'В-третьих, баланс увеличили в диаметре — при частоте 18 000 полуколебаний в час его повышенная инерция помогала стабилизировать ход даже на относительно невысокой частоте.',
+              'В-четвертых, на мосту баланса установили точный регулятор оригинальной конструкции, позволяющий юстировать ход с очень малым шагом.',
+              'В-пятых, для защиты от внешних факторов предусмотрели противоударное устройство оси баланса и водозащищенный корпус: так отрегулированный механизм меньше страдал от ударов и воздействия влаги.',
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Для своего времени это были выдающиеся показатели, подтверждающие, что «Волна» создавалась как инструмент для тех, кому точность была жизненно необходима.',
+          },
+          { type: 'h3', text: 'Наш экземпляр' },
+          {
+            type: 'p',
+            text: 'Часы из нашей коллекции датируются первым кварталом 1960 года — точную дату можно рассмотреть с помощью клейма прямо на механизме.',
+          },
+          {
+            type: 'gallery',
+            id: 'volna-watch-gallery',
+            slides: [
+              {
+                svgKey: 'volna-slide-1',
+                caption: 'Прецизионные часы «Волна» 1-го квартала 1960 года',
+              },
+              {
+                svgKey: 'volna-slide-2',
+                caption: 'Двухцветный циферблат с сатинированным золотистым центром и красной секундной стрелкой',
+              },
+              {
+                svgKey: 'volna-slide-3',
+                caption: 'Калибр 2809А на 22 рубиновых камнях с клеймом «1-60» на мосту',
+              },
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Корпус часов позолоченный, с пылевлагонепроницаемой конструкцией, которая защищает механизм от внешних воздействий. Задняя крышка изготовлена из нержавеющей стали. Циферблат двухцветный. Внешнее кольцо белого цвета выполнено с полной оцифровкой накладными золотистыми арабскими цифрами. Центральный круг золотистый, с сатинированной поверхностью. Центральные часовая и минутная стрелки фигурные, золотистые, с белыми вставками по центру. Ярким завершением композиции становится тонкая красная секундная стрелка, которая мгновенно притягивает взгляд.',
+          },
+          { type: 'h3', text: 'Почему выпуск прекратили' },
+          {
+            type: 'p',
+            text: 'К началу 1970-х годов стратегия Чистопольского часового завода сместилась в сторону более массовых моделей. Прецизионная «Волна» оказалась вне приоритетов: её механизм отличался высокой сложностью, требовал кропотливой сборки и дорогостоящих материалов, из-за чего себестоимость модели была существенно выше, чем у серийных часов.',
+          },
+          {
+            type: 'p',
+            text: 'Производство модели «Волна» со временем свернули. При этом механизм 2809А ещё какое-то время применяли в других часах — так технология продолжила жить за пределами этой модели.',
+          },
+          {
+            type: 'p',
+            text: 'Сейчас «Волна» — редкий экземпляр, который служит напоминанием о времени, когда советская часовая промышленность уверенно держалась на уровне лучших мировых образцов и смело вступала с ними в конкуренцию.',
+          },
+        ],
+      },
+      {
+        id: 'art-chaika',
+        tag: '#ЧАСЫИЗПРОШЛОГО · #ИСТОРИЯЗАВОДОВ',
+        shortTag: 'Ремесло и стиль',
+        readTime: '5 мин чтения',
+        featured: true,
+        coverSvgKey: 'chaika-finift-open',
+        title: 'Часы-браслет «Чайка»: техника финифть и история за стеклом',
+        excerpt: 'Угличский часовой завод, миниатюрный калибр 1601А на 17 камнях, откидная крышка с секретом и ручная эмалевая роспись в технике финифть.',
+        blocks: [
+          { type: 'h3', text: 'Где их делали и для кого' },
+          {
+            type: 'p',
+            text: 'Женские часы-браслет «Чайка» — это не массовый продукт в привычном смысле. Их выпускал Угличский часовой завод, предприятие, которое с середины XX века специализировалось именно на женских моделях. В отличие от крупных заводов, ориентированных на универсальные часы, здесь делали вещи более тонкие — рассчитанные не только на функцию, но и на внешний вид.',
+          },
+          {
+            type: 'image',
+            svgKey: 'chaika-factory',
+            caption: 'Угличский часовой завод «Чайка»',
+          },
+          {
+            type: 'p',
+            text: 'Основной период выпуска таких моделей — 1960–1980-е годы. Это время, когда в советской промышленности активно искали баланс между практичностью и эстетикой. «Чайка» как раз стала одним из удачных примеров такого подхода.',
+          },
+          {
+            type: 'p',
+            text: 'Подобные часы редко воспринимались как повседневный инструмент. Их покупали в подарок, к событию, к дате. Это могла быть награда, памятная вещь или просто украшение, которое выбирали осознанно.',
+          },
+          { type: 'h3', text: 'Механика внутри и искусство снаружи' },
+          {
+            type: 'p',
+            text: 'Внутри — компактный калибр 1601А. Ручной завод, 17 рубиновых камней, стабильная работа в рамках своего класса. Это небольшой механизм, рассчитанный на миниатюрный корпус, но при этом достаточно надежный для повседневного использования. Запас хода — около 33 часов, точность соответствует стандартам женских часов того времени.',
+          },
+          {
+            type: 'p',
+            text: 'Но главное здесь не только внутри.',
+          },
+          {
+            type: 'gallery',
+            id: 'chaika-agate-gallery',
+            slides: [
+              {
+                svgKey: 'chaika-box',
+                caption: 'Женские наручные часы-браслет «Чайка» 1992 год в фирменном футляре',
+              },
+              {
+                svgKey: 'chaika-open-agate',
+                caption: 'Женские наручные часы-браслет «Чайка» 1992 год — открытый циферблат',
+              },
+            ],
+          },
+          {
+            type: 'source',
+            label: 'Женские наручные часы-браслет «Чайка»',
+            site: 'chasi-sssr.ru',
+          },
+          {
+            type: 'p',
+            text: 'Корпус и браслет выполнены как единая композиция. Часы буквально «встроены» в украшение. Основа позолоченная, с мягким теплым оттенком, который хорошо сочетается с декоративными вставками.',
+          },
+          {
+            type: 'p',
+            text: 'И именно вставки делают эту модель особенной. Техника финифть — это ручная эмалевая роспись, где каждый элемент создается отдельно. При разном освещении оттенки меняются, появляются глубина и объем. Это уже не промышленный штамп, а работа на стыке ремесла и искусства.',
+          },
+          {
+            type: 'p',
+            text: 'Циферблат скрыт под откидной крышкой. Это решение добавляет интригу: часы не сразу показывают свою функцию. Сначала — украшение, потом уже инструмент времени.',
+          },
+          {
+            type: 'gallery',
+            id: 'chaika-finift-gallery',
+            slides: [
+              {
+                svgKey: 'chaika-finift-closed',
+                caption: 'Женские часы-браслет «Чайка» — роспись в технике финифть',
+              },
+              {
+                svgKey: 'chaika-finift-open',
+                caption: 'Женские часы-браслет «Чайка» — золотистый циферблат с римскими цифрами',
+              },
+              {
+                svgKey: 'chaika-finift-back',
+                caption: 'Женские часы-браслет «Чайка» — задняя крышка (№ 532629) и эмалевые звенья',
+              },
+            ],
+          },
+          {
+            type: 'source',
+            label: 'Женские часы-браслет «Чайка»',
+            site: 'chasi-sssr.ru',
+          },
+          { type: 'h3', text: 'Почему их ищут сейчас' },
+          {
+            type: 'p',
+            text: 'Сегодня такие «Чайки» воспринимаются иначе, чем раньше. Тогда это было красивое дополнение, сейчас — редкий предмет с характером.',
+          },
+          {
+            type: 'p',
+            text: 'Во-первых, техника финифть сама по себе стала редкостью. Это ручная работа, и повторить её в точности невозможно. Каждая вставка чуть отличается — и именно это делает часы живыми.',
+          },
+          {
+            type: 'p',
+            text: 'Во-вторых, сохранность. Такие вещи часто носили как украшение, но при этом они хрупкие. Найти экземпляр в хорошем состоянии, с целыми эмалевыми вставками и рабочим механизмом — уже задача.',
+          },
+          {
+            type: 'gallery',
+            id: 'chaika-passport-gallery',
+            slides: [
+              {
+                svgKey: 'chaika-passport-box',
+                caption: 'Женские наручные часы-браслет «Чайка» 1992 год в футляре с документами',
+              },
+              {
+                svgKey: 'chaika-passport-open',
+                caption: 'Женские наручные часы-браслет «Чайка» 1992 год на гарантийном удостоверении',
+              },
+              {
+                svgKey: 'chaika-passport-back',
+                caption: 'Женские наручные часы-браслет «Чайка» 1992 год — паспорт и крышка № 406926',
+              },
+            ],
+          },
+          {
+            type: 'source',
+            label: 'Женские наручные часы-браслет «Чайка»',
+            site: 'chasi-sssr.ru',
+          },
+          {
+            type: 'p',
+            text: 'И наконец — ощущение времени. Эти часы не выглядят как современный аксессуар. У них своя пластика, свой стиль, своя логика дизайна. Они не пытаются быть универсальными — и именно поэтому цепляют.',
+          },
+          {
+            type: 'callout',
+            text: 'Если хочется увидеть такие модели вживую — переходите на сайт с советскими часами «Время СССР».',
+          },
+        ],
+      },
+      {
+        id: 'art-luch',
+        tag: '#ЧАСЫИЗПРОШЛОГО · #ИСТОРИЯЗАВОДОВ',
+        shortTag: 'Тонкая механика',
+        readTime: '6 мин чтения',
+        featured: true,
+        coverSvgKey: 'luch-2209',
+        title: '«Луч» сквозь время: история тонких советских часов на 23 камнях',
+        excerpt: 'История Минского часового завода с 1953 года, сверхтонкий калибр 2209 на 23 рубиновых камнях и главные подвиды советских часов «Луч».',
+        blocks: [
+          {
+            type: 'p',
+            text: 'В советских часах было нечто большее, чем просто механизм, отсчитывающий секунды. Они жили рядом с человеком — на работе и в дороге, в буднях и редких праздниках. Часы «Луч» на 23 камнях стали частью этой негромкой, но прочной связи со временем. Их не покупали ради моды, их выбирали как спутника — надолго, всерьез, почти по характеру.',
+          },
+          {
+            type: 'p',
+            text: 'Сегодня, когда мы берем в руки такие часы, кажется, что они умеют рассказывать. Не фактами и цифрами, а ощущениями: как шел день, как неспешно заводилась пружина, как уверенно двигалась стрелка по циферблату.',
+          },
+          { type: 'h3', text: 'Минский часовой завод «Луч» — время после войны' },
+          {
+            type: 'p',
+            text: 'История Минского часового завода начинается в 1953 году. Именно тогда в Минске было принято решение создать крупное предприятие точной механики, которое должно было обеспечить страну современными и доступными часами. Уже в 1955 году завод выпустил первые серийные модели, а в конце 1950-х годов продукция МЧЗ уверенно вошла в повседневную жизнь советских граждан.',
+          },
+          {
+            type: 'image',
+            svgKey: 'luch-factory',
+            caption: 'Минский Часовой завод',
+          },
+          {
+            type: 'p',
+            text: 'Послевоенное время требовало надежности. Вещи должны были служить долго, без капризов и излишней декоративности. Этот принцип стал основой философии завода. Здесь формировалась собственная инженерная школа, где точность механизма ценилась выше внешнего эффекта, а стабильность хода считалась главным показателем качества.',
+          },
+          {
+            type: 'p',
+            text: 'Название «Луч» появилось в 1960-е годы и стало символом нового этапа. Оно ассоциировалось со светом, движением и техническим прогрессом. Под этой маркой Минский часовой завод начал выпускать более тонкие и элегантные часы, ориентированные не только на массового покупателя, но и на людей с выраженным вкусом к форме и пропорциям.',
+          },
+          {
+            type: 'p',
+            text: 'К 1970-м годам часы «Луч» уже хорошо знали по всему Советскому Союзу. Завод активно работал и на экспорт: продукция поставлялась в страны Восточной Европы и за пределы социалистического блока. Именно в этот период появляются модели с механизмом 2209, ставшие символом зрелости минской часовой школы.',
+          },
+          { type: 'h3', text: 'Механизм 2209 — тонкая инженерия' },
+          {
+            type: 'p',
+            text: 'Механизм 2209 стал настоящей визитной карточкой «Луча». Тонкий, механический, с ручным заводом, он позволял создавать элегантные часы, которые легко скользили под манжет рубашки. Это был калибр для тех, кто ценил сдержанность и внутреннюю сложность.',
+          },
+          {
+            type: 'image',
+            svgKey: 'luch-2209',
+            caption: 'Часы «Луч» 2209 1973 год',
+          },
+          {
+            type: 'p',
+            text: 'У этого механизма есть свой характер. Он не любит суеты, требует внимания и регулярного завода. Но в ответ работает мягко и точно, словно подстраиваясь под ритм владельца. Именно поэтому многие часы дожили до наших дней и продолжают уверенно идти.',
+          },
+          { type: 'h3', text: '23 рубиновых камня — скрытая сторона качества' },
+          {
+            type: 'p',
+            text: 'Двадцать три камня — цифра, которая редко бросалась в глаза, но много значила. Рубиновые камни снижали трение, продлевали срок службы и делали ход более плавным. Это была инженерная забота о будущем, спрятанная внутри корпуса.',
+          },
+          {
+            type: 'p',
+            text: 'В советских часах роскошь не выставляли напоказ. Она жила внутри механизма. И именно поэтому часы «Луч» на 23 камнях ощущались надежными — не по внешнему виду, а по тому, как они шли день за днем.',
+          },
+          { type: 'h3', text: 'Подвиды часов «Луч» — разные характеры одной эпохи' },
+          { type: 'h4', text: '«Луч» Биколор' },
+          {
+            type: 'p',
+            text: 'Биколорные модели сочетали два оттенка металла, создавая ощущение спокойной универсальности. Эти часы легко вписывались в любой образ и часто становились повседневным выбором.',
+          },
+          {
+            type: 'image',
+            svgKey: 'luch-bicolor',
+            caption: 'Часы «Луч. Биколор» с черной окантовкой 1966 год',
+          },
+          {
+            type: 'sourceLink',
+            prefix: 'Часы ',
+            highlight: '«Луч. Биколор» с черной окантовкой',
+          },
+          {
+            type: 'sourceLink',
+            prefix: 'Часы ',
+            highlight: '«Луч. Биколор» с белой окантовкой',
+          },
+          { type: 'h4', text: '«Луч» гильошированный' },
+          {
+            type: 'p',
+            text: 'Гильошированный циферблат добавлял глубину и игру света. Такие часы раскрывались при движении руки, меняя настроение в зависимости от освещения. Их выбирали те, кто умел замечать нюансы.',
+          },
+          {
+            type: 'image',
+            svgKey: 'luch-guilloche',
+            caption: 'Часы «Луч». Гильошированный 1971 год',
+          },
+          {
+            type: 'sourceLink',
+            prefix: 'Часы ',
+            highlight: '«Луч». Гильошированный',
+          },
+          { type: 'h4', text: '«Луч» с надписью над дугой' },
+          {
+            type: 'p',
+            text: 'Модели, где логотип «Луч» располагался над дугой, выглядели особенно гармонично. Линии циферблата создавали ощущение уравновешенности и спокойствия.',
+          },
+          {
+            type: 'image',
+            svgKey: 'luch-arc-white',
+            caption: 'Часы «Луч» с белым циферблатом 1965 год',
+          },
+          {
+            type: 'sourceLink',
+            prefix: 'Часы ',
+            highlight: '«Луч» с белым циферблатом',
+          },
+          {
+            type: 'sourceLink',
+            prefix: 'Часы ',
+            highlight: '«Луч» с черным циферблатом',
+          },
+          { type: 'h4', text: '«Луч» с бордовым циферблатом' },
+          {
+            type: 'p',
+            text: 'Бордовый циферблат всегда был редкостью. Он придавал часам глубину и благородство, делая их выразительным акцентом.',
+          },
+          {
+            type: 'image',
+            svgKey: 'luch-burgundy',
+            caption: 'Часы «Луч» с бордовым циферблатом 1978 год',
+          },
+          {
+            type: 'sourceLink',
+            prefix: 'Часы ',
+            highlight: '«Луч» с бордовым циферблатом',
+          },
+          { type: 'h4', text: 'Лимитированные модели «Луч»' },
+          {
+            type: 'p',
+            text: 'Лимитированные выпуски производились небольшими партиями. Сегодня такие часы особенно ценятся коллекционерами за редкость и сохранность духа эпохи.',
+          },
+          {
+            type: 'image',
+            svgKey: 'luch-limited-60',
+            caption: 'Часы «Луч». «60 лет Белорусской ССР и компартии Белоруссии» 1979 год',
+          },
+          {
+            type: 'sourceLink',
+            prefix: 'Часы ',
+            highlight: '«Луч». «60 лет Белорусской ССР и компартии Белоруссии»',
+          },
+          {
+            type: 'sourceLink',
+            prefix: 'Часы ',
+            highlight: '«Луч. Футбол»',
+          },
+          {
+            type: 'p',
+            text: '«Луч» — это тихий разговор со временем. Они не стараются удивить, но умеют остаться. В них чувствуется уважение к человеку и его ритму жизни.',
+          },
+          {
+            type: 'image',
+            svgKey: 'luch-1984',
+            caption: 'Часы «Луч» 1984 год',
+          },
+          {
+            type: 'callout',
+            text: 'Если вам близка эта философия и хочется не просто купить часы, а выбрать вещь с историей, стоит заглянуть в магазин советских часов «Время СССР». Там каждая модель «Луч» продолжает свой путь — уже в новом времени, но с тем же характером, с которым она была создана.',
+          },
+        ],
+      },
+      {
+        id: 'art-trend-2025',
+        tag: '#ТРЕНДЫ · #СТИЛЬ',
+        shortTag: 'Тренды и стиль',
+        readTime: '4 мин чтения',
+        featured: true,
+        coverSvgKey: 'trend-cover',
+        title: 'Вместо браслетов: наручные часы — главный ювелирный тренд 2025 по версии селебрити',
+        excerpt: 'Когда часы перестают быть инструментом и становятся украшением. Почему теперь все модные девушки, от Беллы Хадид до Кайли Дженнер и Кайи Гербер, носят их как браслеты?',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Когда часы перестают быть инструментом и становятся украшением. Почему теперь все модные девушки, от Беллы Хадид до Кайли Дженнер и Кайи Гербер, носят их как браслеты? И как это делать правильно? Давай разбираться! 🔥',
+          },
+          {
+            type: 'image',
+            svgKey: 'trend-cover',
+            aspect: 'square',
+            caption: 'theGirl, freepik',
+          },
+          { type: 'h3', text: 'Наручные часы возвращаются — но не для того, чтобы сверять время' },
+          {
+            type: 'p',
+            text: 'В 2025 году аксессуары снова становятся символами статуса и вкуса, и в этот раз очередь дошла до наручных часов. Только не жди от них практичности — современная модница давно смотрит на циферблат не за точным временем, а за эстетикой. Наручные часы сегодня — это как ремень или брошь: модный штрих, финальный акцент, не обязательный, но красноречивый.',
+          },
+          {
+            type: 'image',
+            svgKey: 'trend-kaia',
+            aspect: 'portrait',
+            caption: '@kaiagerber',
+          },
+          { type: 'h3', text: 'От Кайи до Кайли: кто уже носит часы как украшение' },
+          {
+            type: 'p',
+            text: 'Кайли Дженнер и Белла Хадид подают часы к минималистичным образам: простая майка, джинсы, аккуратные туфли или сапоги — и внезапно крупные золотые часы с металлическим браслетом, как будто позаимствованные из гардероба папы. Кайя Гербер, наоборот, ставит на роскошь: шуба, платок на голове в стиле 60-х и высокие черные перчатки, а поверх них — массивный циферблат, идеально отполированное золото. Это не просто аксессуар — это уже ювелирное произведение на запястье.',
+          },
+          {
+            type: 'pair',
+            id: 'trend-pair-1',
+            items: [
+              { svgKey: 'trend-bella', caption: '@bellahadid' },
+              { svgKey: 'trend-kylie', caption: '@kyliejenner' },
+            ],
+          },
+          { type: 'h3', text: 'Не предмет первой необходимости, а символ' },
+          {
+            type: 'p',
+            text: 'Мы привыкли следить за тем, какие сумки носит Кендалл Дженнер на пилатес или в чем Хейли Бибер выходит на ужин, но часы как-то всегда терялись на фоне. Все потому, что они не так часто обновляются — чаще всего это вещь «на года», как коллекционный винтаж, который носят снова и снова. И именно это придает им особый шик.',
+          },
+          {
+            type: 'image',
+            svgKey: 'trend-hosk',
+            aspect: 'portrait',
+            caption: '@hoskelsa',
+          },
+          {
+            type: 'p',
+            text: 'Часы в гардеробе знаменитостей больше напоминают коллекцию машин: у каждого есть любимый экземпляр, и именно его они демонстрируют снова и снова — без суеты, без давления новых релизов, зато с чувством уверенности в том, что красиво вне времени.',
+          },
+          {
+            type: 'image',
+            svgKey: 'trend-nicola',
+            aspect: 'tall',
+            caption: '@nicolapeltzbeckham',
+          },
+          { type: 'h3', text: 'Почему тебе стоит добавить часы в свой образ' },
+          {
+            type: 'p',
+            text: 'Потому что это не просто красиво — это работает. Один лаконичный аксессуар на запястье может собрать в кучу даже самый минималистичный образ, а массивная модель добавит баланса к романтичному платью. Не говоря уже о том, что ты будешь выглядеть как человек, который знает, что делает — даже если не смотришь на циферблат 😎😅',
+          },
+          {
+            type: 'pair',
+            id: 'trend-pair-2',
+            items: [
+              { svgKey: 'trend-sofia', caption: '@sofiarichiegrainge' },
+              { svgKey: 'trend-jasmine', caption: '@jastookes' },
+            ],
+          },
+          { type: 'h3', text: 'Время — это роскошь. И ты можешь ее надеть!' },
+          {
+            type: 'p',
+            text: 'Парадокс 2025 года: часы — это про стиль, а не про пунктуальность. Их не заводят, а подбирают к наряду. Сравнивают не по точности хода, а по визуальному весу. Так что если ты все еще думаешь, нужны ли тебе часы — ответ очевиден 😉 В эпоху беспроводных уведомлений именно они говорят о тебе больше, чем ты думаешь.',
+          },
+          {
+            type: 'pair',
+            id: 'trend-pair-3',
+            aspect: 'tall',
+            items: [
+              { svgKey: 'trend-sophiaroe', caption: '@sophiaroe' },
+              { svgKey: 'trend-kylie-yacht', caption: '@kyliejenner' },
+            ],
+          },
+        ],
+      },
+    ];
+
+    // =========================================================================
+    // 2. STATE
+    // =========================================================================
+    let activeSection = 'catalog'; // 'catalog' | 'articles' | 'about' | 'factories' | 'compare'
+    let selectedRubric = 'all';
+    let selectedBrand = 'all';
+    let heroIndex = 0;
+    let heroTrackBuilt = false;
+    let activeWeekDay = 0;
+
+    const cardAngleIndex = {};
+    WATCHES.forEach(w => { cardAngleIndex[w.id] = 0; });
+
+    let modalWatchId = null;
+    let modalAngleIdx = 0;
+    let modalTab = 'story';
+
+    // Lightbox state (supports watches, article galleries, pairs, and single photos)
+    let lightboxMode = null; // 'watch' | 'article'
+    let lightboxWatchId = null;
+    let lightboxArticleSlides = [];
+    let lightboxIndex = 0;
+
+    // Article inline gallery state
+    const articleGalleryState = {};
+    const activeArticleGalleries = {};
+
+    // =========================================================================
+    // 3. SVG FALLBACK GENERATORS + DIRECT IMGBB PHOTO MAP (60 PHOTOS)
+    // =========================================================================
+    function getWatchSVG(svgKey, angleIdx) {
+      const palette = {
+        amfibiya: { bg: '#1B1817', caseC: '#C8CDD2', caseDark: '#7C8288', dial: '#15181C', accent: '#D8B45A', sec: '#F4F4EE', strap: '#1C1B1A', strapStitch: '#EFEFC9', label: 'ВОСТОК', sub: '200М • 31 КАМЕНЬ', boxBg: '#1F1B1A' },
+        'komandirskie-gmt': { bg: '#161618', caseC: '#D0D5DA', caseDark: '#7A8087', dial: '#121518', accent: '#D9262E', sec: '#D9262E', strap: '#BFC5CC', strapStitch: '#969DA6', label: 'Командирские', sub: '32 КАМНЯ • 24Ч GMT', boxBg: '#B81D24' },
+        komandirskie: { bg: '#18181A', caseC: '#C9CED4', caseDark: '#767D85', dial: '#16181B', accent: '#E03238', sec: '#E03238', strap: '#BAC1C8', strapStitch: '#8E969E', label: 'Командирские', sub: '31 КАМЕНЬ • 100М', boxBg: '#1E1D1C' },
+        slava: { bg: '#2A2524', caseC: '#DCDFE3', caseDark: '#8D939B', dial: '#EBEAE2', accent: '#221E1D', sec: '#C41E2E', strap: '#6F6D6B', strapStitch: '#999794', label: 'Слава', sub: '26 КАМНЕЙ • СССР', boxBg: '#3A2A27' },
+        elektronika: { bg: '#1E1B1A', caseC: '#D4B66A', caseDark: '#8D7231', dial: '#5B5E61', accent: '#E57A25', sec: '#E57A25', strap: '#C4C8CE', strapStitch: '#8E939B', label: 'ЭЛЕКТРОНИКА', sub: '52 • МИНСК', boxBg: '#2B2420' },
+        raketa: { bg: '#161618', caseC: '#D4D8DD', caseDark: '#7F868F', dial: '#141517', accent: '#F4F4EE', sec: '#F4F4EE', strap: '#1C1B1A', strapStitch: '#EFEFC9', label: 'РАКЕТА', sub: 'МИЛИТАРИ • СССР', boxBg: '#1A1A1C' },
+        kristall: { bg: '#1E1B1A', caseC: '#D9DCE0', caseDark: '#8A9098', dial: '#F6F5F0', accent: '#1F2A38', sec: '#1F2A38', strap: '#5C3D28', strapStitch: '#D6C7A9', label: 'Кристалл', sub: 'МАЛАЯ СЕКУНДА', boxBg: '#2A221D' },
+      }[svgKey] || { bg: '#1B1817', caseC: '#C8CDD2', caseDark: '#7C8288', dial: '#15181C', accent: '#D8B45A', sec: '#F4F4EE', strap: '#1C1B1A', strapStitch: '#EFEFC9', label: 'TIMELESS', sub: 'МЕХАНИКА', boxBg: '#2F1B1A' };
+
+      if (angleIdx === 3) {
+        const depthText = svgKey === 'komandirskie' ? '100M' : (svgKey === 'amfibiya' || svgKey === 'komandirskie-gmt' ? '200M' : 'СССР');
+        const ringText = (svgKey === 'amfibiya' || svgKey === 'komandirskie' || svgKey === 'komandirskie-gmt') ? 'ВОДОНЕПРОНИЦАЕМЫЕ' : (svgKey === 'elektronika' ? 'ГОСТ 23350-98' : 'ПРОТИВОУДАРНЫЕ');
+        return `
+          <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="400" fill="${palette.bg}"/>
+            <rect x="148" y="18" width="104" height="364" rx="12" fill="${palette.strap}" stroke="${palette.strapStitch}" stroke-width="1.5"/>
+            <rect x="92" y="84" width="216" height="232" rx="46" fill="${palette.caseC}" stroke="${palette.caseDark}" stroke-width="4"/>
+            <circle cx="200" cy="200" r="96" fill="#D4D8DD" stroke="#7E848C" stroke-width="4"/>
+            <text x="200" y="206" text-anchor="middle" font-family="Manrope, sans-serif" font-size="14" font-weight="800" fill="#464A52">${depthText}</text>
+            <text x="200" y="232" text-anchor="middle" font-family="Manrope, sans-serif" font-size="9.5" font-weight="700" fill="#525760" letter-spacing="1.2">${ringText}</text>
+          </svg>`;
+      }
+
+      const isLightDial = palette.dial === '#EBEAE2' || palette.dial === '#F3EFE0';
+      const numColor = isLightDial ? '#2F1B1A' : '#F4F4EE';
+      return `
+        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="400" fill="${palette.bg}"/>
+          <rect x="148" y="22" width="104" height="356" rx="10" fill="${palette.strap}"/>
+          <rect x="96" y="88" width="208" height="224" rx="52" fill="${palette.caseC}" stroke="${palette.caseDark}" stroke-width="4"/>
+          <circle cx="200" cy="200" r="82" fill="${palette.dial}" stroke="${palette.caseDark}" stroke-width="2"/>
+          <text x="200" y="176" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="16" font-style="italic" font-weight="700" fill="${numColor}">${palette.label}</text>
+          <text x="200" y="232" text-anchor="middle" font-family="Manrope, sans-serif" font-size="7.5" font-weight="700" fill="${numColor}" opacity="0.72" letter-spacing="1">${palette.sub}</text>
+          <line x1="200" y1="200" x2="170" y2="226" stroke="${numColor}" stroke-width="5" stroke-linecap="round"/>
+          <line x1="200" y1="200" x2="220" y2="148" stroke="${numColor}" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="200" cy="200" r="5" fill="${palette.accent}"/>
+        </svg>`;
+    }
+
+    function getArticleSVG(svgKey) {
+      return `
+        <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="400" fill="#2F1B1A"/>
+          <circle cx="200" cy="180" r="68" fill="none" stroke="#EFEFC9" stroke-opacity="0.35" stroke-width="3"/>
+          <line x1="200" y1="180" x2="176" y2="162" stroke="#EFEFC9" stroke-width="4" stroke-linecap="round"/>
+          <line x1="200" y1="180" x2="230" y2="156" stroke="#EFEFC9" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="200" cy="180" r="4" fill="#EFEFC9"/>
+          <text x="200" y="294" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="22" font-weight="700" fill="#EFEFC9" letter-spacing="3">TIMELESS</text>
+          <text x="200" y="316" text-anchor="middle" font-family="Manrope, sans-serif" font-size="9" font-weight="700" fill="#EFEFC9" opacity="0.65" letter-spacing="1.6">${svgKey.toUpperCase()}</text>
+        </svg>`;
+    }
+
+    // All 60 direct ImgBB URLs (28 catalog + 32 articles)
+    const WATCH_PHOTO_URLS = {
+      'amfibiya-puzyr': [
+        'https://i.ibb.co/6cf3LSPs/photo-2026-12-06-16-27-34.jpg',
+        'https://i.ibb.co/Lh9K2mXy/photo-2026-12-06-16-27-26.jpg',
+        'https://i.ibb.co/MyznPhP1/photo-2026-12-06-16-27-27.jpg',
+        'https://i.ibb.co/chNjBkmL/photo-2026-12-06-16-27-27-2.jpg',
+      ],
+      'komandirskie-2426-12': [
+        'https://i.ibb.co/4g8DJBQw/photo-2026-11-30-11-20-05.jpg',
+        'https://i.ibb.co/pr66PZMV/photo-2026-11-30-11-20-05-2.jpg',
+        'https://i.ibb.co/CKCj6cCJ/photo-2026-11-30-11-20-05-3.jpg',
+        'https://i.ibb.co/fd40Z5Yv/photo-2026-11-30-11-20-06.jpg',
+      ],
+      'komandirskie-2415-12': [
+        'https://i.ibb.co/DHR9dH6j/photo-2026-11-30-11-40-10.jpg',
+        'https://i.ibb.co/fVpyZQPg/photo-2026-11-30-11-40-09.jpg',
+        'https://i.ibb.co/1G2FnNhq/photo-2026-11-30-11-40-10-2.jpg',
+        'https://i.ibb.co/PGY7pFrs/photo-2026-11-30-11-40-11.jpg',
+      ],
+      'slava-2428': [
+        'https://i.ibb.co/9HPYgLrN/photo-2026-10-25-12-13-50.jpg',
+        'https://i.ibb.co/FbF7tmPJ/photo-2026-10-25-12-13-58.jpg',
+        'https://i.ibb.co/zVgtpQk2/photo-2026-10-25-12-13-54.jpg',
+        'https://i.ibb.co/ZR2Jjzh5/photo-2026-10-25-12-14-03.jpg',
+      ],
+      'elektronika-52': [
+        'https://i.ibb.co/m5Zyk9vt/photo-2026-11-25-09-24-20.jpg',
+        'https://i.ibb.co/VYsZD9v9/photo-2026-11-25-09-24-20-2.jpg',
+        'https://i.ibb.co/0p7C8FJN/photo-2026-11-25-09-24-20-3.jpg',
+        'https://i.ibb.co/C5bY8Wxd/photo-2026-11-25-09-24-34.jpg',
+      ],
+      'raketa-military': [
+        'https://i.ibb.co/7ddPWFzC/photo-2026-11-19-11-18-53.jpg',
+        'https://i.ibb.co/G3kmNZHT/photo-2026-11-19-11-18-45.jpg',
+        'https://i.ibb.co/2Y04nDfZ/photo-2026-11-19-11-18-43.jpg',
+        'https://i.ibb.co/SDH2DvsP/photo-2026-11-19-11-19-03.jpg',
+      ],
+      'kristall-classic': [
+        'https://i.ibb.co/jvCgPw0s/photo-2026-12-04-16-05-31.jpg',
+        'https://i.ibb.co/wN73FBd0/photo-2026-12-04-16-05-32.jpg',
+        'https://i.ibb.co/TBX5BMH8/photo-2026-12-04-16-05-31-2.jpg',
+        'https://i.ibb.co/5gNxrPmr/photo-2026-12-04-16-05-31-3.jpg',
+      ],
+    };
+
+    const ARTICLE_PHOTO_URLS = {
+      'volna-factory': 'https://i.ibb.co/bMN5w1j3/scale-2400.jpg',
+      'volna-catalog': 'https://i.ibb.co/TMXs4XC3/scale-2400.png',
+      'volna-slide-1': 'https://i.ibb.co/bg0Cmpc8/scale-2400-1.jpg',
+      'volna-slide-2': 'https://i.ibb.co/N2p1t29m/scale-2400-2.jpg',
+      'volna-slide-3': 'https://i.ibb.co/HDSkT3qt/scale-2400-3.jpg',
+      'chaika-factory': 'https://i.ibb.co/TqK0xwnv/scale-2400-4.jpg',
+      'chaika-box': 'https://i.ibb.co/QjH7Y7rz/scale-2400-5.jpg',
+      'chaika-open-agate': 'https://i.ibb.co/hFxryt1q/scale-2400-6.jpg',
+      'chaika-finift-closed': 'https://i.ibb.co/RGbfNRkB/scale-2400-7.jpg',
+      'chaika-finift-open': 'https://i.ibb.co/CqkQn7s/scale-2400-8.jpg',
+      'chaika-finift-back': 'https://i.ibb.co/DHcMKsrQ/scale-1200.jpg',
+      'chaika-passport-box': 'https://i.ibb.co/zWc1GT5S/scale-2400-9.jpg',
+      'chaika-passport-open': 'https://i.ibb.co/mrLSW576/scale-2400-10.jpg',
+      'chaika-passport-back': 'https://i.ibb.co/yc3g7b04/scale-2400-11.jpg',
+      'luch-factory': 'https://i.ibb.co/NnNmytH8/scale-2400-12.jpg',
+      'luch-2209': 'https://i.ibb.co/fYPLVHfr/scale-1200-1.jpg',
+      'luch-bicolor': 'https://i.ibb.co/Mx3FY2x1/scale-1200-2.jpg',
+      'luch-guilloche': 'https://i.ibb.co/rfXLLwcf/scale-1200-3.jpg',
+      'luch-arc-white': 'https://i.ibb.co/YBwytsCZ/scale-1200-4.jpg',
+      'luch-burgundy': 'https://i.ibb.co/tTwX83sN/scale-1200-5.jpg',
+      'luch-limited-60': 'https://i.ibb.co/GQqyZMWG/scale-1200-6.jpg',
+      'luch-1984': 'https://i.ibb.co/xQnSYxk/scale-1200-7.jpg',
+      'trend-cover': 'https://i.ibb.co/HLCQXkSD/1920x1920-0x-Z2-Wfy-RCa-0516807061173454036.png',
+      'trend-kaia': 'https://i.ibb.co/KzsZvfzs/1440x1691-0x03wc-Wp-PG-5065811325757863262.jpg',
+      'trend-bella': 'https://i.ibb.co/H6MJz5x/1440x1800-0x-Fnq07c8y-1590994795423383690.jpg',
+      'trend-kylie': 'https://i.ibb.co/RTJwLhXj/1440x1800-0xu-J9-Wsewl-2280119780243520679.jpg',
+      'trend-hosk': 'https://i.ibb.co/MkGgQ40W/1440x1813-0xl7b-Laa-W6-5866209795856197701.jpg',
+      'trend-nicola': 'https://i.ibb.co/LXJrFFkc/720x1080-0x-ZFe8-Oc-EF-5268591938485866966.png',
+      'trend-sofia': 'https://i.ibb.co/6c6FtmHm/1440x1799-0xy-LGAba00-8989193275644072507.jpg',
+      'trend-jasmine': 'https://i.ibb.co/tRjbsHR/1440x1800-0xe-NRh-Nzc-A-0278196817940805175.jpg',
+      'trend-sophiaroe': 'https://i.ibb.co/RkR7rTsk/760x1140-0xabmgqfug-9820976467189263153.jpg',
+      'trend-kylie-yacht': 'https://i.ibb.co/JWTtY1rY/900x1350-0x-KFGxi-RHF-7149312022877660626.jpg',
+    };
+
+    // Track already-loaded URLs so swiping switches immediately without flickering
+    const loadedImageUrls = new Set();
+
+    function markImageLoaded(img, src) {
+      loadedImageUrls.add(src);
+      img.classList.remove('opacity-0');
+    }
+
+    function handleLocalImgError(img) {
+      if (!img.dataset.triedFallback && img.dataset.fallback) {
+        img.dataset.triedFallback = '1';
+        img.src = img.dataset.fallback;
+      } else {
+        img.style.display = 'none';
+        const fb = img.nextElementSibling;
+        if (fb) fb.classList.remove('hidden');
+      }
+    }
+
+    function preloadAllMedia() {
+      const urls = [];
+      Object.values(WATCH_PHOTO_URLS).forEach(arr => urls.push(...arr));
+      Object.values(ARTICLE_PHOTO_URLS).forEach(url => urls.push(url));
+      urls.forEach(url => {
+        if (!url || loadedImageUrls.has(url)) return;
+        const pre = new Image();
+        pre.referrerPolicy = 'no-referrer';
+        pre.onload = () => loadedImageUrls.add(url);
+        pre.src = url;
+      });
+    }
+
+    function renderWatchMedia(w, angleIdx, fitClass = 'object-cover') {
+      const remoteUrl = WATCH_PHOTO_URLS[w.id] && WATCH_PHOTO_URLS[w.id][angleIdx];
+      const localFallback = `images/${w.id}-${angleIdx + 1}.jpg`;
+      const src = remoteUrl || localFallback;
+      const isLoaded = loadedImageUrls.has(src);
+      const hasRemote = Boolean(remoteUrl);
+      const alt = `${w.shortTitle} — ${w.angles[angleIdx] || ''}`.replace(/"/g, '&quot;');
+      return `
+        <div class="relative w-full h-full overflow-hidden bg-coffee">
+          <img
+            src="${src}"
+            data-fallback="${hasRemote ? localFallback : ''}"
+            alt="${alt}"
+            referrerpolicy="no-referrer"
+            decoding="async"
+            onload="markImageLoaded(this, '${src}')"
+            onerror="handleLocalImgError(this)"
+            class="absolute inset-0 w-full h-full ${fitClass} z-[1] ${isLoaded ? '' : 'opacity-0 transition-opacity duration-200'}"
+          />
+          <div class="w-full h-full watch-svg-wrap ${hasRemote ? 'hidden' : ''}">${getWatchSVG(w.svgKey, angleIdx)}</div>
+        </div>
+      `;
+    }
+
+    function renderArticleMedia(svgKey, altText = '', fitClass = 'object-cover') {
+      const remoteUrl = ARTICLE_PHOTO_URLS[svgKey];
+      const localFallback = `images/article-${svgKey}.jpg`;
+      const src = remoteUrl || localFallback;
+      const isLoaded = loadedImageUrls.has(src);
+      const hasRemote = Boolean(remoteUrl);
+      const alt = (altText || svgKey).replace(/"/g, '&quot;');
+      return `
+        <div class="relative w-full h-full overflow-hidden ${hasRemote ? 'bg-coffee/90' : ''}">
+          <img
+            src="${src}"
+            data-fallback="${hasRemote ? localFallback : ''}"
+            alt="${alt}"
+            referrerpolicy="no-referrer"
+            decoding="async"
+            onload="markImageLoaded(this, '${src}')"
+            onerror="handleLocalImgError(this)"
+            class="absolute inset-0 w-full h-full ${fitClass} z-[1] ${isLoaded ? '' : 'opacity-0 transition-opacity duration-200'}"
+          />
+          <div class="w-full h-full watch-svg-wrap ${hasRemote ? 'hidden' : ''}">${getArticleSVG(svgKey)}</div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 4. NAVIGATION, DRAWER & FILTER LOGIC
+    // =========================================================================
+    function getActiveFilterCount() {
+      let c = 0;
+      if (selectedRubric !== 'all') c++;
+      if (selectedBrand !== 'all') c++;
+      return c;
+    }
+
+    function getFilteredWatches() {
+      return WATCHES.filter(w => {
+        const matchRubric = selectedRubric === 'all' || w.rubrics.includes(selectedRubric);
+        const matchBrand = selectedBrand === 'all' || w.brand === selectedBrand;
+        return matchRubric && matchBrand;
+      });
+    }
+
+    function renderNavigation() {
+      // Top centered 3-item nav (clean labels without numbers)
+      const topNavEl = document.getElementById('topNavStrip');
+      topNavEl.innerHTML = TOP_NAV.map(item => {
+        const isActive = activeSection === item.id;
+        return `
+          <button
+            type="button"
+            onclick="setActiveSection('${item.id}')"
+            class="px-4 sm:px-5 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wide transition-all ${
+              isActive
+                ? 'bg-burgundy text-cream shadow-sm'
+                : 'text-coffee/80 hover:bg-coffee/10 hover:text-coffee'
+            }"
+          >
+            ${item.label}
+          </button>
+        `;
+      }).join('');
+
+      // Drawer Section 1: Разделы (clean numeric counters, no arrows)
+      const drawerNavEl = document.getElementById('drawerNavList');
+      drawerNavEl.innerHTML = TOP_NAV.map(item => {
+        const isActive = activeSection === item.id;
+        return `
+          <li>
+            <button
+              type="button"
+              onclick="setActiveSection('${item.id}'); closeDrawer();"
+              class="w-full px-4 py-2.5 rounded-2xl text-sm font-semibold flex items-center justify-between transition-colors ${
+                isActive
+                  ? 'bg-burgundy text-cream'
+                  : 'text-coffee hover:bg-coffee/10'
+              }"
+            >
+              <span>${item.label}</span>
+              ${item.count ? `<span class="text-xs px-2 py-0.5 rounded-full ${isActive ? 'bg-cream/20 text-cream' : 'bg-coffee/10 text-coffee/70'}">${item.count}</span>` : ''}
+            </button>
+          </li>
+        `;
+      }).join('');
+
+      // Drawer Section 2a: Рубрика (unified dark espresso #2F1B1A active color)
+      const rubricEl = document.getElementById('drawerRubricFilters');
+      rubricEl.innerHTML = RUBRIC_FILTERS.map(f => {
+        const count = f.id === 'all' ? WATCHES.length : WATCHES.filter(w => w.rubrics.includes(f.id)).length;
+        const isActive = selectedRubric === f.id;
+        return `
+          <button
+            type="button"
+            onclick="setRubricFilter('${f.id}')"
+            class="px-3 py-1.5 rounded-full text-xs font-semibold border transition-all ${
+              isActive
+                ? 'bg-coffee text-cream border-coffee shadow-sm'
+                : 'bg-creamLight text-coffee border-coffee-soft hover:border-coffee'
+            }"
+          >
+            ${f.label} <span class="opacity-70">(${count})</span>
+          </button>
+        `;
+      }).join('');
+
+      // Drawer Section 2b: Завод / бренд (same unified dark espresso #2F1B1A active color)
+      const brandEl = document.getElementById('drawerBrandFilters');
+      brandEl.innerHTML = BRAND_FILTERS.map(f => {
+        const count = f.id === 'all' ? WATCHES.length : WATCHES.filter(w => w.brand === f.id).length;
+        const isActive = selectedBrand === f.id;
+        return `
+          <button
+            type="button"
+            onclick="setBrandFilter('${f.id}')"
+            class="px-3 py-1.5 rounded-full text-xs font-semibold border transition-all ${
+              isActive
+                ? 'bg-coffee text-cream border-coffee shadow-sm'
+                : 'bg-creamLight text-coffee border-coffee-soft hover:border-coffee'
+            }"
+          >
+            ${f.label}${f.id !== 'all' ? ` <span class="opacity-70">(${count})</span>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      // Reset filters button state
+      const filterCount = getActiveFilterCount();
+      const resetBtn = document.getElementById('drawerResetFiltersBtn');
+      const resetLabel = document.getElementById('drawerResetFiltersLabel');
+      if (filterCount > 0) {
+        resetBtn.className = 'w-full py-2.5 px-4 rounded-full text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all border bg-burgundy text-cream border-burgundy hover:bg-coffee hover:border-coffee shadow-sm';
+        resetLabel.textContent = `Сбросить фильтры (${filterCount})`;
+      } else {
+        resetBtn.className = 'w-full py-2.5 px-4 rounded-full text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all border bg-creamLight text-coffee/55 border-coffee-soft hover:border-coffee/40 hover:text-coffee';
+        resetLabel.textContent = 'Сбросить фильтры';
+      }
+
+      // Drawer Section 3: Спецпроекты (clean numeric counters, no arrows)
+      const specialEl = document.getElementById('drawerSpecialList');
+      specialEl.innerHTML = SPECIAL_NAV.map(item => {
+        const isActive = activeSection === item.id;
+        return `
+          <li>
+            <button
+              type="button"
+              onclick="setActiveSection('${item.id}'); closeDrawer();"
+              class="w-full px-4 py-2.5 rounded-2xl text-sm font-semibold flex items-center justify-between transition-colors ${
+                isActive
+                  ? 'bg-burgundy text-cream'
+                  : 'text-coffee hover:bg-coffee/10'
+              }"
+            >
+              <span>${item.label}</span>
+              <span class="text-xs px-2 py-0.5 rounded-full ${isActive ? 'bg-cream/20 text-cream' : 'bg-coffee/10 text-coffee/70'}">${item.count}</span>
+            </button>
+          </li>
+        `;
+      }).join('');
+    }
+
+    function setActiveSection(sec) {
+      activeSection = sec;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setRubricFilter(rubric) {
+      selectedRubric = rubric;
+      activeSection = 'catalog';
+      renderAll();
+    }
+
+    function setBrandFilter(brand) {
+      selectedBrand = brand;
+      activeSection = 'catalog';
+      renderAll();
+    }
+
+    function resetFilters() {
+      selectedRubric = 'all';
+      selectedBrand = 'all';
+      activeSection = 'catalog';
+      renderAll();
+    }
+
+    function goToWeekSpotlight() {
+      selectedRubric = 'all';
+      selectedBrand = 'all';
+      activeSection = 'catalog';
+      renderAll();
+      setTimeout(() => {
+        const el = document.getElementById('weekSpotlight');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+
+    function openDrawer() {
+      const overlay = document.getElementById('drawerOverlay');
+      const backdrop = document.getElementById('drawerBackdrop');
+      const panel = document.getElementById('drawerPanel');
+      overlay.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        panel.classList.remove('-translate-x-full');
+      });
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+      const overlay = document.getElementById('drawerOverlay');
+      const backdrop = document.getElementById('drawerBackdrop');
+      const panel = document.getElementById('drawerPanel');
+      backdrop.classList.add('opacity-0');
+      panel.classList.add('-translate-x-full');
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+        document.body.style.overflow = '';
+      }, 280);
+    }
+
+    // =========================================================================
+    // 5. HERO SLIDER (SMOOTH CSS TRANSITION)
+    // =========================================================================
+    function renderHero() {
+      const heroSec = document.getElementById('heroSection');
+      const showHero = activeSection === 'catalog' && getActiveFilterCount() === 0;
+      heroSec.classList.toggle('hidden', !showHero);
+      if (!showHero) return;
+
+      const track = document.getElementById('heroSliderTrack');
+      const slides = HERO_IDS.map(id => WATCHES.find(w => w.id === id)).filter(Boolean);
+
+      if (!heroTrackBuilt) {
+        track.innerHTML = slides.map(w => `
+          <div class="w-full shrink-0 grid grid-cols-1 md:grid-cols-12 items-center">
+            <div onclick="openWatchModal('${w.id}')" class="md:col-span-6 aspect-square md:aspect-[4/3] bg-coffee cursor-pointer relative overflow-hidden">
+              ${renderWatchMedia(w, 0)}
+              <span class="absolute top-4 left-4 z-10 px-3 py-1 rounded-full bg-burgundy text-cream text-[11px] font-bold uppercase tracking-wider">
+                ${w.rubrics.includes('week') ? 'Часы недели' : w.brand}
+              </span>
+            </div>
+            <div class="md:col-span-6 p-6 sm:p-10 flex flex-col justify-center">
+              <div class="flex flex-wrap gap-1.5 mb-3">
+                ${w.tags.map(t => `<span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-olive/15 text-olive">${t}</span>`).join('')}
+              </div>
+              <h2 onclick="openWatchModal('${w.id}')" class="font-serif text-3xl sm:text-4xl font-bold leading-tight text-coffee cursor-pointer hover:text-burgundy transition-colors">
+                ${w.title}
+              </h2>
+              <p class="text-sm sm:text-base text-coffee/80 mt-3 leading-relaxed">${w.lead}</p>
+              <div class="mt-6 flex flex-wrap items-center gap-3">
+                <button type="button" onclick="openWatchModal('${w.id}')" class="px-5 py-2.5 rounded-full bg-burgundy text-cream text-xs font-bold uppercase tracking-wider hover:bg-coffee transition-colors">
+                  Изучить модель →
+                </button>
+                <span class="text-xs text-coffee/60 font-semibold">${w.factory}</span>
+              </div>
+            </div>
+          </div>
+        `).join('');
+        heroTrackBuilt = true;
+      }
+
+      updateHeroPosition();
+      renderHeroDots(slides.length);
+    }
+
+    function updateHeroPosition() {
+      const track = document.getElementById('heroSliderTrack');
+      if (track) track.style.transform = `translateX(-${heroIndex * 100}%)`;
+    }
+
+    function renderHeroDots(count) {
+      const dotsEl = document.getElementById('heroDots');
+      if (!dotsEl) return;
+      dotsEl.innerHTML = Array.from({ length: count }, (_, idx) => `
+        <button
+          type="button"
+          onclick="setHeroIndex(${idx})"
+          aria-label="Слайд ${idx + 1}"
+          class="h-2 rounded-full transition-all ${idx === heroIndex ? 'w-7 bg-burgundy' : 'w-2 bg-coffee/25 hover:bg-coffee/50'}"
+        ></button>
+      `).join('');
+    }
+
+    function setHeroIndex(idx) {
+      heroIndex = (idx + HERO_IDS.length) % HERO_IDS.length;
+      updateHeroPosition();
+      renderHeroDots(HERO_IDS.length);
+    }
+
+    // =========================================================================
+    // 6. DYNAMIC CONTENT RENDERER
+    // =========================================================================
+    function renderDynamicContent() {
+      const container = document.getElementById('dynamicContent');
+
+      // --- CATALOG SECTION ---
+      if (activeSection === 'catalog') {
+        const filtered = getFilteredWatches();
+        const filterCount = getActiveFilterCount();
+        const rubricObj = RUBRIC_FILTERS.find(r => r.id === selectedRubric);
+
+        container.innerHTML = `
+          <!-- Reviews Header & Filter Bar -->
+          <section class="pt-4">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+              <div>
+                <span class="text-[11px] uppercase tracking-[0.2em] font-bold text-olive">В свежем выпуске</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-0.5">
+                  Обзоры часов <span class="text-coffee/45 font-normal text-2xl">(${filtered.length})</span>
+                </h2>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onclick="openDrawer()"
+                  class="px-4 py-2 rounded-full border border-coffee-mid bg-creamLight text-coffee text-xs font-bold uppercase tracking-wider flex items-center gap-2 hover:bg-coffee hover:text-cream transition-colors"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" /></svg>
+                  <span>Фильтры${filterCount ? ` (${filterCount})` : ''}</span>
+                </button>
+                ${filterCount > 0 ? `
+                  <button type="button" onclick="resetFilters()" class="px-3.5 py-2 rounded-full bg-burgundy text-cream text-xs font-bold hover:bg-coffee transition-colors">
+                    Сбросить ×
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+
+            ${filterCount > 0 ? `
+              <div class="flex flex-wrap items-center gap-2 mb-6 p-3.5 rounded-2xl bg-creamLight border border-coffee-soft text-xs">
+                <span class="text-coffee/65 font-semibold mr-1">Активные фильтры:</span>
+                ${selectedRubric !== 'all' ? `<span class="px-3 py-1 rounded-full bg-coffee text-cream font-semibold">${rubricObj.label}</span>` : ''}
+                ${selectedBrand !== 'all' ? `<span class="px-3 py-1 rounded-full bg-coffee text-cream font-semibold">${selectedBrand}</span>` : ''}
+              </div>
+            ` : ''}
+
+            ${filtered.length === 0 ? `
+              <div class="bg-creamLight rounded-3xl border border-coffee-soft p-10 text-center">
+                <h3 class="font-serif text-2xl font-bold">По выбранным фильтрам моделей нет</h3>
+                <p class="text-sm text-coffee/75 mt-2">Попробуйте сбросить фильтры или выбрать другую комбинацию рубрики и завода.</p>
+                <button type="button" onclick="resetFilters()" class="mt-5 px-5 py-2.5 rounded-full bg-burgundy text-cream text-xs font-bold uppercase tracking-wider hover:bg-coffee transition-colors">
+                  Сбросить фильтры
+                </button>
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                ${filtered.map(w => renderWatchCard(w)).join('')}
+              </div>
+            `}
+          </section>
+
+          ${filterCount === 0 ? `
+            <!-- CHASY NEDELI SPOTLIGHT BLOCK -->
+            <section id="weekSpotlight" class="mt-14 bg-coffee text-creamLight rounded-3xl p-6 sm:p-10 shadow-xl">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-5">
+                  <span class="inline-block px-3 py-1 rounded-full bg-burgundy text-cream text-[11px] font-bold uppercase tracking-widest mb-3">
+                    Спецрубрика · Часы недели
+                  </span>
+                  <h2 class="font-serif text-3xl sm:text-4xl font-bold leading-tight text-cream">
+                    Восток Амфибия «Пузырь» 2416Б
+                  </h2>
+                  <p class="text-sm text-creamLight/80 mt-3 leading-relaxed">
+                    Пять дней — пять глав об одной модели: от испытаний на глубине 140 метров до секретов корпуса «бочка» и автоподзавода 2416Б.
+                  </p>
+                  <button type="button" onclick="openWatchModal('amfibiya-puzyr')" class="mt-5 px-5 py-2.5 rounded-full bg-cream text-coffee text-xs font-bold uppercase tracking-wider hover:bg-burgundy hover:text-cream transition-colors">
+                    Открыть полную карточку →
+                  </button>
+                </div>
+                <div class="lg:col-span-7 bg-creamLight/10 rounded-2xl p-5 sm:p-6 border border-creamLight/15">
+                  <div class="flex flex-wrap gap-2 mb-5">
+                    ${WEEK_DAYS.map((d, idx) => `
+                      <button
+                        type="button"
+                        onclick="setWeekDay(${idx})"
+                        class="px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors ${
+                          idx === activeWeekDay ? 'bg-cream text-coffee' : 'bg-creamLight/10 text-creamLight/80 hover:bg-creamLight/20'
+                        }"
+                      >
+                        ${d.day}
+                      </button>
+                    `).join('')}
+                  </div>
+                  <div class="min-h-[120px]">
+                    <div class="text-xs uppercase tracking-widest text-cream/65 font-bold">${WEEK_DAYS[activeWeekDay].day}</div>
+                    <h3 class="font-serif text-2xl font-bold text-cream mt-1">${WEEK_DAYS[activeWeekDay].title}</h3>
+                    <p class="text-sm text-creamLight/85 mt-2 leading-relaxed">${WEEK_DAYS[activeWeekDay].text}</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ARTICLES PREVIEW -->
+            <section class="mt-14">
+              <div class="flex items-end justify-between mb-5">
+                <div>
+                  <span class="text-[11px] uppercase tracking-[0.2em] font-bold text-olive">Редакционные лонгриды</span>
+                  <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-0.5">Статьи TIMELESS</h2>
+                </div>
+                <button type="button" onclick="setActiveSection('articles')" class="text-xs font-bold uppercase tracking-wider text-burgundy hover:underline">
+                  Все статьи →
+                </button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                ${ARTICLES.map(art => `
+                  <article onclick="openArticleModal('${art.id}')" class="cursor-pointer bg-creamLight rounded-3xl border border-coffee-soft overflow-hidden hover:shadow-md transition-shadow flex flex-col">
+                    <div class="w-full h-44 sm:h-48 bg-coffee/90 overflow-hidden">${renderArticleMedia(art.coverSvgKey, art.title, 'object-cover object-top')}</div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                      <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-olive">${art.shortTag} · ${art.readTime}</span>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold leading-snug mt-1 text-coffee">${art.title}</h3>
+                        <p class="text-sm text-coffee/80 mt-2 leading-relaxed line-clamp-2">${art.excerpt}</p>
+                      </div>
+                      <div class="mt-4 pt-3 border-t border-coffee-soft text-xs font-bold uppercase tracking-wider text-burgundy">Читать статью →</div>
+                    </div>
+                  </article>
+                `).join('')}
+              </div>
+            </section>
+
+            <!-- SPECIAL PROJECTS PREVIEW -->
+            <section class="mt-14 grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div onclick="setActiveSection('factories')" class="cursor-pointer bg-creamLight rounded-3xl border border-coffee-soft p-6 sm:p-8 hover:border-burgundy transition-colors flex flex-col justify-between">
+                <div>
+                  <span class="text-[11px] uppercase tracking-[0.2em] font-bold text-olive">Спецпроект · 4 мануфактуры</span>
+                  <h3 class="font-serif text-3xl font-bold mt-1.5">История заводов</h3>
+                  <p class="text-sm text-coffee/80 mt-2 leading-relaxed">Хроники Чистополя, Петергофа, 2-го МЧЗ «Слава» и Углича: как создавались легендарные отечественные калибры.</p>
+                </div>
+                <div class="mt-5 text-xs font-bold uppercase tracking-wider text-burgundy">Открыть хроники →</div>
+              </div>
+              <div onclick="setActiveSection('compare')" class="cursor-pointer bg-creamLight rounded-3xl border border-coffee-soft p-6 sm:p-8 hover:border-burgundy transition-colors flex flex-col justify-between">
+                <div>
+                  <span class="text-[11px] uppercase tracking-[0.2em] font-bold text-olive">Спецпроект · 3 разбора</span>
+                  <h3 class="font-serif text-3xl font-bold mt-1.5">Сравнение новых и старых часов</h3>
+                  <p class="text-sm text-coffee/80 mt-2 leading-relaxed">Таблицы и выводы редакции: что изменилось в механизмах, корпусах и материалах спустя десятилетия.</p>
+                </div>
+                <div class="mt-5 text-xs font-bold uppercase tracking-wider text-burgundy">Смотреть таблицы →</div>
+              </div>
+            </section>
+          ` : ''}
+        `;
+        return;
+      }
+
+      // --- ARTICLES SECTION ---
+      if (activeSection === 'articles') {
+        container.innerHTML = `
+          <section class="pt-6 space-y-7">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-olive">Редакционные материалы</span>
+              <h1 class="font-serif text-3xl sm:text-4xl font-bold mt-1">Статьи TIMELESS</h1>
+              <p class="text-sm text-coffee/80 mt-1">Глубокие тексты о механике, усложнениях и часовой культуре от Объединения TIMELESS.</p>
+            </div>
+
+            <!-- Balanced 2x2 Illustrated Articles Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${ARTICLES.map((art, i) => `
+                <article onclick="openArticleModal('${art.id}')" class="cursor-pointer bg-creamLight rounded-3xl border border-coffee-soft overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow">
+                  <div>
+                    <div class="w-full h-52 sm:h-56 bg-coffee/90 overflow-hidden">
+                      ${renderArticleMedia(art.coverSvgKey, art.title, 'object-cover object-top')}
+                    </div>
+                    <div class="p-5 sm:p-6">
+                      <div class="flex flex-wrap items-center gap-2 text-[11px] mb-2">
+                        <span class="px-2.5 py-0.5 rounded-full bg-burgundy text-cream font-bold">Выпуск №${i + 1}</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-olive/15 text-olive font-bold">${art.shortTag || art.tag}</span>
+                        <span class="text-coffee/60 font-semibold">${art.readTime}</span>
+                      </div>
+                      <h2 class="font-serif text-xl sm:text-2xl font-bold leading-snug text-coffee">${art.title}</h2>
+                      <p class="text-sm text-coffee/80 mt-2 leading-relaxed line-clamp-3">${art.excerpt}</p>
+                    </div>
+                  </div>
+                  <div class="px-5 sm:px-6 pb-4 pt-3 border-t border-coffee-soft flex items-center justify-between">
+                    <span class="text-xs font-semibold text-coffee/70">Объединение TIMELESS</span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-burgundy">Читать →</span>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </section>
+        `;
+        return;
+      }
+
+      // --- FACTORIES SECTION ---
+      if (activeSection === 'factories') {
+        container.innerHTML = `
+          <section class="pt-6 space-y-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-olive">Спецпроект TIMELESS</span>
+              <h1 class="font-serif text-3xl sm:text-4xl font-bold mt-1">История часовых заводов</h1>
+              <p class="text-sm text-coffee/80 mt-1">Четыре легендарные мануфактуры, сформировавшие отечественную часовую школу.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${FACTORIES.map(f => `
+                <div class="bg-creamLight rounded-3xl border border-coffee-soft p-6 sm:p-8 flex flex-col justify-between">
+                  <div>
+                    <span class="inline-block px-3 py-0.5 rounded-full bg-olive/15 text-olive text-[11px] font-bold uppercase tracking-wider">${f.badge}</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-3 text-coffee">${f.name}</h2>
+                    <div class="text-xs font-semibold text-burgundy mt-1">${f.founded}</div>
+                    <p class="text-sm text-coffee/85 mt-3 leading-relaxed">${f.summary}</p>
+                  </div>
+                  <ul class="mt-5 pt-4 border-t border-coffee-soft space-y-1.5 text-xs text-coffee/80">
+                    ${f.highlights.map(h => `<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-burgundy shrink-0"></span><span>${h}</span></li>`).join('')}
+                  </ul>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        `;
+        return;
+      }
+
+      // --- COMPARE SECTION ---
+      if (activeSection === 'compare') {
+        container.innerHTML = `
+          <section class="pt-6 space-y-8">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-olive">Спецпроект TIMELESS</span>
+              <h1 class="font-serif text-3xl sm:text-4xl font-bold mt-1">Сравнение новых и старых часов</h1>
+              <p class="text-sm text-coffee/80 mt-1">Разбираем эволюцию механизмов, материалов и эстетики в наглядных таблицах.</p>
+            </div>
+            <div class="space-y-6">
+              ${COMPARISONS.map(c => `
+                <div class="bg-creamLight rounded-3xl border border-coffee-soft p-5 sm:p-8">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-coffee">${c.title}</h2>
+                    <span class="text-xs font-bold px-3 py-1 rounded-full bg-coffee text-cream">${c.factory}</span>
+                  </div>
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                      <thead>
+                        <tr class="border-b border-coffee-mid text-olive uppercase tracking-wider text-[11px]">
+                          <th class="py-2.5 pr-4">Параметр</th>
+                          <th class="py-2.5 px-4">Модель А</th>
+                          <th class="py-2.5 pl-4">Модель Б</th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y border-coffee-soft">
+                        ${c.rows.map(r => `
+                          <tr class="border-coffee-soft">
+                            <td class="py-3 pr-4 font-bold text-coffee">${r[0]}</td>
+                            <td class="py-3 px-4 text-coffee/85">${r[1]}</td>
+                            <td class="py-3 pl-4 text-coffee/85">${r[2]}</td>
+                          </tr>
+                        `).join('')}
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="mt-4 p-4 rounded-2xl bg-cream text-xs sm:text-sm text-coffee/90 leading-relaxed">
+                    <strong class="text-burgundy">Вывод редакции:</strong> ${c.verdict}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        `;
+        return;
+      }
+
+      // --- ABOUT SECTION ---
+      if (activeSection === 'about') {
+        container.innerHTML = `
+          <section class="pt-6 space-y-8">
+            <div class="bg-creamLight rounded-3xl border border-coffee-soft p-6 sm:p-10">
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-olive">О медиа TIMELESS</span>
+              <h1 class="font-serif text-3xl sm:text-5xl font-bold mt-1.5 text-coffee">Время в деталях, история на запястье</h1>
+              <div class="mt-5 space-y-4 text-sm sm:text-base text-coffee/85 leading-relaxed max-w-3xl">
+                <p>
+                  TIMELESS — современное специализированное медиа, посвящённое миру часового искусства и индустрии. Наша цель — формировать интерес к культуре ношения часов, знакомить аудиторию с историей отечественных и мировых брендов, механизмами и актуальными моделями.
+                </p>
+                <p>
+                  Мы помогаем читателям разбираться в разнообразии часовой продукции, понимать инженерную ценность калибров и видеть в часах не просто прибор, а элемент индивидуального стиля и живую связь поколений.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <div class="bg-creamLight rounded-3xl border border-coffee-soft p-6 flex items-center gap-4">
+                <div class="w-12 h-12 rounded-full bg-burgundy text-cream font-serif text-xl font-bold flex items-center justify-center shrink-0">КО</div>
+                <div>
+                  <div class="font-bold text-coffee">Коджаспирова Олеся</div>
+                  <div class="text-xs text-olive font-semibold">Редакция TIMELESS</div>
+                </div>
+              </div>
+              <div class="bg-creamLight rounded-3xl border border-coffee-soft p-6 flex items-center gap-4">
+                <div class="w-12 h-12 rounded-full bg-coffee text-cream font-serif text-xl font-bold flex items-center justify-center shrink-0">ПЕ</div>
+                <div>
+                  <div class="font-bold text-coffee">Подлозная Елена</div>
+                  <div class="text-xs text-olive font-semibold">Редакция TIMELESS</div>
+                </div>
+              </div>
+              <div class="bg-creamLight rounded-3xl border border-coffee-soft p-6 flex items-center gap-4">
+                <div class="w-12 h-12 rounded-full bg-olive text-cream font-serif text-xl font-bold flex items-center justify-center shrink-0">ЛС</div>
+                <div>
+                  <div class="font-bold text-coffee">Левина Софья</div>
+                  <div class="text-xs text-olive font-semibold">Редакция TIMELESS</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-creamLight rounded-3xl border border-coffee-soft p-6 sm:p-8">
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-coffee mb-4">Контакты редакции</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 text-sm">
+                <div>
+                  <div class="text-[11px] uppercase tracking-wider font-bold text-olive">Почта редакции</div>
+                  <div class="font-semibold mt-1">editorial@timeless-media.ru</div>
+                </div>
+                <div>
+                  <div class="text-[11px] uppercase tracking-wider font-bold text-olive">Telegram-канал</div>
+                  <div class="font-semibold mt-1">@timeless_horology</div>
+                </div>
+                <div>
+                  <div class="text-[11px] uppercase tracking-wider font-bold text-olive">Адрес редакции</div>
+                  <div class="font-semibold mt-1">Москва, ул. Часовая, д. 7</div>
+                </div>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+    }
+
+    function renderWatchCard(w) {
+      const idx = cardAngleIndex[w.id] || 0;
+      return `
+        <article class="bg-creamLight rounded-3xl border border-coffee-soft overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow">
+          <div>
+            <!-- 4-angle interactive viewport -->
+            <div class="relative aspect-square bg-coffee overflow-hidden">
+              <div id="card-svg-${w.id}" onclick="openWatchModal('${w.id}')" class="w-full h-full cursor-pointer">
+                ${renderWatchMedia(w, idx)}
+              </div>
+              <span id="card-cnt-${w.id}" class="absolute top-3 right-3 z-10 px-2.5 py-0.5 rounded-full bg-coffee/80 text-cream text-[11px] font-bold">
+                ${idx + 1} / 4
+              </span>
+              <button type="button" onclick="stepCardAngle('${w.id}', -1)" aria-label="Предыдущий ракурс" class="absolute left-2.5 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-creamLight/90 text-coffee flex items-center justify-center hover:bg-burgundy hover:text-cream transition-colors shadow">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+              </button>
+              <button type="button" onclick="stepCardAngle('${w.id}', 1)" aria-label="Следующий ракурс" class="absolute right-2.5 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-creamLight/90 text-coffee flex items-center justify-center hover:bg-burgundy hover:text-cream transition-colors shadow">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+              </button>
+            </div>
+
+            <div class="p-5 sm:p-6">
+              <div class="flex flex-wrap items-center gap-1.5 mb-2.5">
+                ${w.tags.map(t => `<span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${t === '#ЧасыНедели' ? 'bg-burgundy text-cream' : 'bg-olive/15 text-olive'}">${t}</span>`).join('')}
+              </div>
+              <div class="text-xs font-semibold text-coffee/60">${w.brand} · ${w.year}</div>
+              <h3 onclick="openWatchModal('${w.id}')" class="font-serif text-2xl font-bold leading-snug mt-1 text-coffee cursor-pointer hover:text-burgundy transition-colors">
+                ${w.title}
+              </h3>
+              <p class="text-sm text-coffee/80 mt-2 leading-relaxed line-clamp-3">${w.lead}</p>
+            </div>
+          </div>
+
+          <div class="px-5 sm:px-6 pb-5 pt-3 border-t border-coffee-soft flex items-center justify-between">
+            <span class="text-[11px] font-semibold text-coffee/65">4 ракурса · обзор</span>
+            <button type="button" onclick="openWatchModal('${w.id}')" class="text-xs font-bold uppercase tracking-wider text-burgundy hover:underline">
+              Изучить →
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function stepCardAngle(watchId, delta) {
+      const w = WATCHES.find(item => item.id === watchId);
+      if (!w) return;
+      cardAngleIndex[watchId] = ((cardAngleIndex[watchId] || 0) + delta + 4) % 4;
+      const svgEl = document.getElementById(`card-svg-${watchId}`);
+      const cntEl = document.getElementById(`card-cnt-${watchId}`);
+      if (svgEl) svgEl.innerHTML = renderWatchMedia(w, cardAngleIndex[watchId]);
+      if (cntEl) cntEl.textContent = `${cardAngleIndex[watchId] + 1} / 4`;
+    }
+
+    function setWeekDay(idx) {
+      activeWeekDay = idx;
+      renderDynamicContent();
+    }
+
+    // =========================================================================
+    // 7. WATCH DETAIL MODAL
+    // =========================================================================
+    function openWatchModal(watchId) {
+      modalWatchId = watchId;
+      modalAngleIdx = cardAngleIndex[watchId] || 0;
+      modalTab = 'story';
+      renderWatchModal();
+      const modal = document.getElementById('watchModal');
+      const scroller = document.getElementById('watchModalScroll');
+      if (scroller) scroller.scrollTop = 0;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeWatchModal() {
+      const modal = document.getElementById('watchModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function renderWatchModal() {
+      const w = WATCHES.find(item => item.id === modalWatchId);
+      if (!w) return;
+      document.getElementById('modalWatchSubtitle').textContent = `${w.brand} · ${w.year}`;
+      const body = document.getElementById('watchModalBody');
+
+      body.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          <div class="md:col-span-5 space-y-3">
+            <div id="watchModalPhotoBox" class="relative aspect-square rounded-2xl overflow-hidden bg-coffee border border-coffee-soft touch-pan-y">
+              <div onclick="openWatchLightbox('${w.id}', ${modalAngleIdx})" class="w-full h-full cursor-zoom-in">
+                ${renderWatchMedia(w, modalAngleIdx)}
+              </div>
+              <button type="button" onclick="stepModalAngle(-1)" aria-label="Предыдущий ракурс" class="absolute left-2.5 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-creamLight/90 text-coffee flex items-center justify-center hover:bg-burgundy hover:text-cream transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+              </button>
+              <button type="button" onclick="stepModalAngle(1)" aria-label="Следующий ракурс" class="absolute right-2.5 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-creamLight/90 text-coffee flex items-center justify-center hover:bg-burgundy hover:text-cream transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+              </button>
+            </div>
+            <p class="text-xs text-coffee/70 text-center">${w.angles[modalAngleIdx]}</p>
+            <div class="grid grid-cols-4 gap-2">
+              ${w.angles.map((_, i) => `
+                <button
+                  type="button"
+                  onclick="setModalAngle(${i})"
+                  class="aspect-square rounded-xl overflow-hidden border-2 transition-all ${i === modalAngleIdx ? 'border-burgundy scale-[1.03]' : 'border-transparent opacity-65 hover:opacity-100'}"
+                >
+                  ${renderWatchMedia(w, i)}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="md:col-span-7 space-y-5">
+            <div>
+              <div class="flex flex-wrap gap-1.5 mb-2">
+                ${w.tags.map(t => `<span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-olive/15 text-olive">${t}</span>`).join('')}
+              </div>
+              <h2 class="font-serif text-3xl sm:text-4xl font-bold leading-tight text-coffee">${w.title}</h2>
+              <p class="text-xs text-coffee/65 font-semibold mt-1">${w.factory}</p>
+            </div>
+
+            <div class="flex gap-2 border-b border-coffee-soft pb-3">
+              <button type="button" onclick="setModalTab('story')" class="px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-colors ${modalTab === 'story' ? 'bg-burgundy text-cream' : 'bg-cream text-coffee hover:bg-coffee/10'}">
+                Обзор и история
+              </button>
+              <button type="button" onclick="setModalTab('specs')" class="px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-colors ${modalTab === 'specs' ? 'bg-burgundy text-cream' : 'bg-cream text-coffee hover:bg-coffee/10'}">
+                Характеристики
+              </button>
+            </div>
+
+            ${modalTab === 'story' ? `
+              <div class="space-y-3.5 text-sm sm:text-[15px] leading-relaxed text-coffee/90">
+                ${w.paragraphs.map(p => `<p>${p}</p>`).join('')}
+              </div>
+            ` : `
+              <div class="divide-y border-t border-b border-coffee-soft text-sm">
+                ${w.specs.map(s => `
+                  <div class="py-2.5 grid grid-cols-1 sm:grid-cols-12 gap-1 border-coffee-soft">
+                    <span class="sm:col-span-5 font-bold text-olive">${s.label}</span>
+                    <span class="sm:col-span-7 text-coffee">${s.value}</span>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+
+      // Attach touch swipe on modal photo box
+      const photoBox = document.getElementById('watchModalPhotoBox');
+      if (photoBox) {
+        let sx = 0;
+        photoBox.addEventListener('touchstart', e => { sx = e.changedTouches[0].screenX; }, { passive: true });
+        photoBox.addEventListener('touchend', e => {
+          const d = e.changedTouches[0].screenX - sx;
+          if (Math.abs(d) > 40) stepModalAngle(d < 0 ? 1 : -1);
+        }, { passive: true });
+      }
+    }
+
+    function setModalAngle(idx) {
+      modalAngleIdx = idx;
+      renderWatchModal();
+    }
+
+    function stepModalAngle(delta) {
+      modalAngleIdx = (modalAngleIdx + delta + 4) % 4;
+      renderWatchModal();
+    }
+
+    function setModalTab(tab) {
+      modalTab = tab;
+      renderWatchModal();
+    }
+
+    // =========================================================================
+    // 8. ARTICLE READER MODAL & FULL-WIDTH GALLERIES
+    // =========================================================================
+    function openArticleModal(articleId) {
+      const art = ARTICLES.find(a => a.id === articleId);
+      if (!art) return;
+
+      let singleImgIdx = 0;
+      const blocksHtml = art.blocks.map(block => {
+        if (block.type === 'h3') {
+          return `<h3 class="font-serif text-2xl sm:text-3xl font-bold text-coffee pt-3">${block.text}</h3>`;
+        }
+        if (block.type === 'h4') {
+          return `<h4 class="font-serif text-xl sm:text-2xl font-bold text-coffee pt-2">${block.text}</h4>`;
+        }
+        if (block.type === 'p') {
+          return `<p class="text-sm sm:text-[15.5px] leading-relaxed text-coffee/90">${block.text}</p>`;
+        }
+        if (block.type === 'list') {
+          return `
+            <ul class="space-y-2.5 pl-4 text-sm sm:text-[15px] leading-relaxed text-coffee/90 list-disc marker:text-burgundy">
+              ${block.items.map(it => `<li>${it}</li>`).join('')}
+            </ul>
+          `;
+        }
+        if (block.type === 'image') {
+          const singleId = `${articleId}-single-${singleImgIdx++}`;
+          activeArticleGalleries[singleId] = [{ svgKey: block.svgKey, caption: block.caption || art.title }];
+          const isPortrait = block.aspect === 'portrait';
+          const isTall = block.aspect === 'tall';
+          const isSquare = block.aspect === 'square';
+          const fit = block.svgKey === 'volna-catalog'
+            ? 'object-contain bg-white'
+            : ((isPortrait || isTall) ? 'object-cover object-top' : 'object-cover');
+          const frameClass = isTall
+            ? 'w-full max-w-sm mx-auto rounded-2xl overflow-hidden border border-coffee-soft bg-cream aspect-[2/3] cursor-zoom-in'
+            : (isPortrait
+              ? 'w-full max-w-md mx-auto rounded-2xl overflow-hidden border border-coffee-soft bg-cream aspect-[4/5] cursor-zoom-in'
+              : (isSquare
+                ? 'w-full max-w-xl mx-auto rounded-2xl overflow-hidden border border-coffee-soft bg-cream aspect-square cursor-zoom-in'
+                : 'w-full rounded-2xl overflow-hidden border border-coffee-soft bg-cream aspect-[16/10] cursor-zoom-in'));
+          const capAlign = (isPortrait || isTall || isSquare) ? 'text-center' : '';
+          return `
+            <figure class="my-5 w-full">
+              <div onclick="openArticleLightbox('${singleId}', 0)" class="${frameClass}">
+                ${renderArticleMedia(block.svgKey, block.caption || '', fit)}
+              </div>
+              ${block.caption ? `<figcaption class="text-xs text-coffee/70 mt-2 ${capAlign}">${block.caption}</figcaption>` : ''}
+            </figure>
+          `;
+        }
+        if (block.type === 'pair') {
+          const pairId = block.id || `${articleId}-pair-${singleImgIdx++}`;
+          activeArticleGalleries[pairId] = block.items.map(it => ({ svgKey: it.svgKey, caption: it.caption || art.title }));
+          const pairAspect = block.aspect === 'tall' ? 'aspect-[2/3]' : 'aspect-[4/5]';
+          return `
+            <div class="my-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${block.items.map((item, idx) => `
+                <figure class="w-full">
+                  <div onclick="openArticleLightbox('${pairId}', ${idx})" class="w-full rounded-2xl overflow-hidden border border-coffee-soft bg-cream ${pairAspect} cursor-zoom-in">
+                    ${renderArticleMedia(item.svgKey, item.caption || '', 'object-cover object-top')}
+                  </div>
+                  ${item.caption ? `<figcaption class="text-xs text-coffee/70 mt-2">${item.caption}</figcaption>` : ''}
+                </figure>
+              `).join('')}
+            </div>
+          `;
+        }
+        if (block.type === 'gallery') {
+          activeArticleGalleries[block.id] = block.slides;
+          if (articleGalleryState[block.id] === undefined) articleGalleryState[block.id] = 0;
+          return renderArticleGalleryBlock(block.id, block.slides);
+        }
+        if (block.type === 'source') {
+          return `
+            <div class="text-xs sm:text-sm font-semibold text-coffee/85 -mt-1">
+              ${block.label} — <span class="text-burgundy underline decoration-burgundy/40 underline-offset-2">${block.site}</span>
+            </div>
+          `;
+        }
+        if (block.type === 'sourceLink') {
+          return `
+            <div class="text-xs sm:text-sm font-semibold text-coffee/85 -mt-1">
+              ${block.prefix}<span class="text-burgundy underline decoration-burgundy/40 underline-offset-2">${block.highlight}</span>
+            </div>
+          `;
+        }
+        if (block.type === 'callout') {
+          return `
+            <div class="mt-4 p-4 sm:p-5 rounded-2xl bg-cream border border-coffee-soft text-sm sm:text-base font-medium text-coffee leading-relaxed">
+              ${block.text}
+            </div>
+          `;
+        }
+        return '';
+      }).join('');
+
+      document.getElementById('articleModalBody').innerHTML = `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full bg-olive/15 text-olive font-bold">${art.tag}</span>
+            <span class="text-coffee/65 font-semibold">${art.readTime}</span>
+          </div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold leading-tight text-coffee">${art.title}</h2>
+          <div class="text-xs font-semibold text-coffee/65 pb-4 border-b border-coffee-soft">Автор: Объединение TIMELESS</div>
+          <div class="space-y-4">
+            ${blocksHtml}
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById('articleModal');
+      const scroller = document.getElementById('articleModalScroll');
+      if (scroller) scroller.scrollTop = 0;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeArticleModal() {
+      const modal = document.getElementById('articleModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function renderArticleGalleryBlock(galleryId, slides) {
+      const idx = articleGalleryState[galleryId] || 0;
+      const current = slides[idx];
+      return `
+        <figure id="art-gal-${galleryId}" class="my-6 w-full">
+          <!-- Segmented Progress Bars -->
+          <div class="flex items-center gap-1.5 mb-2.5">
+            ${slides.map((_, i) => `
+              <button
+                type="button"
+                onclick="setArticleGallerySlide('${galleryId}', ${i})"
+                aria-label="Фото ${i + 1}"
+                class="h-1 flex-1 rounded-full transition-colors ${i === idx ? 'bg-coffee' : 'bg-coffee/20 hover:bg-coffee/40'}"
+              ></button>
+            `).join('')}
+          </div>
+
+          <!-- Full-Width Interactive Image Viewport -->
+          <div class="relative w-full rounded-2xl overflow-hidden border border-coffee-soft bg-coffee/90 aspect-[4/3] sm:aspect-[16/10] flex items-center justify-center">
+            <div onclick="openArticleLightbox('${galleryId}', ${idx})" class="w-full h-full cursor-zoom-in">
+              ${renderArticleMedia(current.svgKey, current.caption)}
+            </div>
+            <div class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-full bg-coffee/80 text-cream text-[11px] font-bold tracking-wider">
+              ${idx + 1} / ${slides.length}
+            </div>
+            <button type="button" onclick="stepArticleGallery('${galleryId}', -1)" aria-label="Предыдущее фото" class="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-creamLight/90 border border-coffee-soft text-coffee flex items-center justify-center hover:bg-coffee hover:text-cream transition-colors active:scale-95">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+            </button>
+            <button type="button" onclick="stepArticleGallery('${galleryId}', 1)" aria-label="Следующее фото" class="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-creamLight/90 border border-coffee-soft text-coffee flex items-center justify-center hover:bg-coffee hover:text-cream transition-colors active:scale-95">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+            </button>
+          </div>
+
+          <!-- Caption & Thumbnail Switcher -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mt-2.5">
+            <figcaption class="text-xs text-coffee/70">${current.caption}</figcaption>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${slides.map((s, i) => `
+                <button
+                  type="button"
+                  onclick="setArticleGallerySlide('${galleryId}', ${i})"
+                  class="w-10 h-10 rounded-lg overflow-hidden border-2 transition-all ${i === idx ? 'border-burgundy scale-105' : 'border-transparent opacity-60 hover:opacity-100'}"
+                >
+                  ${renderArticleMedia(s.svgKey, s.caption)}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </figure>
+      `;
+    }
+
+    function setArticleGallerySlide(galleryId, idx) {
+      const slides = activeArticleGalleries[galleryId];
+      if (!slides) return;
+      articleGalleryState[galleryId] = (idx + slides.length) % slides.length;
+      const el = document.getElementById(`art-gal-${galleryId}`);
+      if (el) el.outerHTML = renderArticleGalleryBlock(galleryId, slides);
+    }
+
+    function stepArticleGallery(galleryId, delta) {
+      const current = articleGalleryState[galleryId] || 0;
+      setArticleGallerySlide(galleryId, current + delta);
+    }
+
+    // =========================================================================
+    // 9. FULLSCREEN LIGHTBOX (WATCHES + ARTICLES)
+    // =========================================================================
+    function openWatchLightbox(watchId, idx) {
+      lightboxMode = 'watch';
+      lightboxWatchId = watchId;
+      lightboxIndex = idx;
+      renderLightbox();
+      const lb = document.getElementById('lightboxModal');
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+
+    function openArticleLightbox(galleryId, idx) {
+      const slides = activeArticleGalleries[galleryId];
+      if (!slides) return;
+      lightboxMode = 'article';
+      lightboxArticleSlides = slides;
+      lightboxIndex = idx;
+      renderLightbox();
+      const lb = document.getElementById('lightboxModal');
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+
+    function renderLightbox() {
+      const container = document.getElementById('lightboxSvgContainer');
+      const caption = document.getElementById('lightboxCaption');
+      const counter = document.getElementById('lightboxCounter');
+      const prevBtn = document.getElementById('lightboxPrevBtn');
+      const nextBtn = document.getElementById('lightboxNextBtn');
+
+      let total = 1;
+      if (lightboxMode === 'watch') {
+        const w = WATCHES.find(item => item.id === lightboxWatchId);
+        if (!w) return;
+        total = w.angles.length;
+        container.innerHTML = renderWatchMedia(w, lightboxIndex, 'object-contain');
+        caption.textContent = `${w.shortTitle} — ${w.angles[lightboxIndex]}`;
+        counter.textContent = `${lightboxIndex + 1} / ${total}`;
+      } else if (lightboxMode === 'article') {
+        const slide = lightboxArticleSlides[lightboxIndex];
+        if (!slide) return;
+        total = lightboxArticleSlides.length;
+        const fit = slide.svgKey === 'volna-catalog' ? 'object-contain bg-white' : 'object-contain';
+        container.innerHTML = renderArticleMedia(slide.svgKey, slide.caption, fit);
+        caption.textContent = slide.caption;
+        counter.textContent = total > 1 ? `${lightboxIndex + 1} / ${total}` : '';
+      }
+
+      const showArrows = total > 1;
+      prevBtn.classList.toggle('hidden', !showArrows);
+      nextBtn.classList.toggle('hidden', !showArrows);
+    }
+
+    function stepLightbox(delta) {
+      if (lightboxMode === 'watch') {
+        lightboxIndex = (lightboxIndex + delta + 4) % 4;
+        renderLightbox();
+      } else if (lightboxMode === 'article' && lightboxArticleSlides.length > 1) {
+        lightboxIndex = (lightboxIndex + delta + lightboxArticleSlides.length) % lightboxArticleSlides.length;
+        renderLightbox();
+      }
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById('lightboxModal');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 10. INITIALIZATION & EVENTS
+    // =========================================================================
+    function renderAll() {
+      renderNavigation();
+      renderHero();
+      renderDynamicContent();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+
+      document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
+      document.getElementById('heroPrev').addEventListener('click', () => setHeroIndex(heroIndex - 1));
+      document.getElementById('heroNext').addEventListener('click', () => setHeroIndex(heroIndex + 1));
+
+      // Touch swipe for hero slider
+      const heroViewport = document.getElementById('heroSliderViewport');
+      let touchStartX = 0;
+      heroViewport.addEventListener('touchstart', e => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      heroViewport.addEventListener('touchend', e => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 45) setHeroIndex(heroIndex + (diff < 0 ? 1 : -1));
+      }, { passive: true });
+
+      // Touch swipe for fullscreen lightbox
+      const lbViewport = document.getElementById('lightboxViewport');
+      let lbTouchStartX = 0;
+      lbViewport.addEventListener('touchstart', e => {
+        lbTouchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      lbViewport.addEventListener('touchend', e => {
+        const diff = e.changedTouches[0].screenX - lbTouchStartX;
+        if (Math.abs(diff) > 45) stepLightbox(diff < 0 ? 1 : -1);
+      }, { passive: true });
+
+      // Backdrop clicks for modals
+      document.getElementById('watchModal').addEventListener('click', e => {
+        if (e.target.id === 'watchModal') closeWatchModal();
+      });
+      document.getElementById('articleModal').addEventListener('click', e => {
+        if (e.target.id === 'articleModal') closeArticleModal();
+      });
+      document.getElementById('lightboxModal').addEventListener('click', e => {
+        if (e.target.id === 'lightboxModal') closeLightbox();
+      });
+
+      // Keyboard navigation
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          if (!document.getElementById('lightboxModal').classList.contains('hidden')) {
+            closeLightbox();
+          } else if (!document.getElementById('watchModal').classList.contains('hidden')) {
+            closeWatchModal();
+          } else if (!document.getElementById('articleModal').classList.contains('hidden')) {
+            closeArticleModal();
+          } else if (!document.getElementById('drawerOverlay').classList.contains('hidden')) {
+            closeDrawer();
+          }
+        } else if (!document.getElementById('lightboxModal').classList.contains('hidden')) {
+          if (e.key === 'ArrowLeft') stepLightbox(-1);
+          if (e.key === 'ArrowRight') stepLightbox(1);
+        }
+      });
+    });
+
+    // Defer background preloading until initial page load finishes
+    window.addEventListener('load', () => {
+      setTimeout(preloadAllMedia, 800);
+    });
+  </script>
+</body>
+</html>
