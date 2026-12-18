@@ -58,17 +58,6 @@
       overflow-x: clip;
       -webkit-font-smoothing: antialiased;
     }
-    /* Перекрывает зазор над sticky-шапкой в мобильных браузерах iOS и Telegram */
-    .site-header::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 100%;
-      height: 160px;
-      background-color: var(--bg-cream);
-      pointer-events: none;
-    }
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -97,8 +86,8 @@
 </head>
 <body class="min-h-screen flex flex-col selection:bg-burgundy selection:text-creamLight">
 
-  <!-- ==================== STICKY HEADER ==================== -->
-  <header class="site-header sticky top-0 z-40 bg-cream border-b border-coffee-soft">
+  <!-- ==================== HEADER (STATIC ON MOBILE, STICKY ON DESKTOP) ==================== -->
+  <header class="site-header relative md:sticky md:top-0 z-40 bg-cream border-b border-coffee-soft">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 grid grid-cols-[44px_1fr_44px] items-center gap-2">
       <!-- Left: 42px Circular Outline Burger Menu Button -->
       <button
@@ -281,33 +270,33 @@
           <div class="font-serif text-3xl font-bold tracking-[0.14em]">TIMELESS</div>
           <p class="text-xs uppercase tracking-[0.22em] text-cream/70 mt-1">Медиа о часовом искусстве</p>
           <p class="text-sm text-creamLight/80 mt-3 leading-relaxed max-w-sm">
-            Инженерная культура, наследие отечественных мануфактур и честный взгляд на механику вне времени.
-          </p>
-        </div>
-        <div>
-          <h3 class="font-serif text-xl font-semibold mb-3 text-cream">Разделы и спецпроекты</h3>
-          <div class="flex flex-wrap gap-2 text-xs">
-            <button type="button" onclick="setActiveSection('catalog')" class="px-3 py-1.5 rounded-full bg-creamLight/10 hover:bg-burgundy transition-colors">Обзоры</button>
-            <button type="button" onclick="setActiveSection('articles')" class="px-3 py-1.5 rounded-full bg-creamLight/10 hover:bg-burgundy transition-colors">Статьи</button>
-            <button type="button" onclick="setActiveSection('factories')" class="px-3 py-1.5 rounded-full bg-creamLight/10 hover:bg-burgundy transition-colors">История заводов</button>
-            <button type="button" onclick="setActiveSection('compare')" class="px-3 py-1.5 rounded-full bg-creamLight/10 hover:bg-burgundy transition-colors">Сравнение</button>
-            <button type="button" onclick="setActiveSection('about')" class="px-3 py-1.5 rounded-full bg-creamLight/10 hover:bg-burgundy transition-colors">О нас</button>
-          </div>
-        </div>
-        <div>
-          <h3 class="font-serif text-xl font-semibold mb-3 text-cream">Редакция</h3>
-          <p class="text-sm text-creamLight/80">editorial@timeless-media.ru</p>
-          <p class="text-sm text-creamLight/80 mt-1">partners@timeless-media.ru</p>
-          <p class="text-sm text-creamLight/80 mt-1">@timeless_horology</p>
-          <p class="text-xs text-creamLight/60 mt-2">Москва, ул. Часовая, д. 7</p>
-        </div>
-      </div>
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-creamLight/60">
-        <span>© 2026 Объединение TIMELESS. Все права защищены.</span>
-        <span>Российская и советская часовая школа</span>
-      </div>
-    </div>
-  </footer>
+  <!-- ==================== MOBILE FLOATING NAV CONTROLS ==================== -->
+  <div
+    id="mobileFloatingBar"
+    class="md:hidden fixed bottom-5 right-4 z-30 flex items-center gap-2 transition-all duration-300 opacity-0 translate-y-4 pointer-events-none"
+  >
+    <button
+      type="button"
+      onclick="openDrawer()"
+      aria-label="Открыть меню и фильтры"
+      class="h-11 px-4 rounded-full bg-coffee/95 text-creamLight border border-cream/20 shadow-lg backdrop-blur flex items-center gap-2 text-xs font-bold uppercase tracking-wider active:scale-95 transition-transform"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+      <span>Меню</span>
+    </button>
+    <button
+      type="button"
+      onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+      aria-label="Наверх"
+      class="w-11 h-11 rounded-full bg-burgundy text-cream shadow-lg flex items-center justify-center active:scale-95 transition-transform"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+      </svg>
+    </button>
+  </div>
 
   <!-- ==================== WATCH DETAIL MODAL ==================== -->
   <div id="watchModal" class="fixed inset-0 z-50 hidden items-center justify-center p-0 sm:p-4 bg-coffee/75 backdrop-blur-sm">
@@ -2548,6 +2537,19 @@
       document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
       document.getElementById('heroPrev').addEventListener('click', () => setHeroIndex(heroIndex - 1));
       document.getElementById('heroNext').addEventListener('click', () => setHeroIndex(heroIndex + 1));
+
+      // Show compact floating menu + back-to-top buttons on mobile after scrolling past header
+      const mobileFloatingBar = document.getElementById('mobileFloatingBar');
+      if (mobileFloatingBar) {
+        const updateMobileFloatingBar = () => {
+          const show = window.scrollY > 220;
+          mobileFloatingBar.classList.toggle('opacity-0', !show);
+          mobileFloatingBar.classList.toggle('translate-y-4', !show);
+          mobileFloatingBar.classList.toggle('pointer-events-none', !show);
+        };
+        window.addEventListener('scroll', updateMobileFloatingBar, { passive: true });
+        updateMobileFloatingBar();
+      }
 
       // Touch swipe for hero slider
       const heroViewport = document.getElementById('heroSliderViewport');
