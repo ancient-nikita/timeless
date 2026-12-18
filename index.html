@@ -147,17 +147,16 @@
     <aside id="drawerPanel" class="drawer-panel relative w-[86vw] max-w-sm h-full bg-cream text-coffee shadow-2xl -translate-x-full flex flex-col justify-between p-6 overflow-y-auto">
       <div>
         <!-- Drawer Header -->
-        <!-- Section 2: Фильтры обзоров -->
-        <div class="mt-6 pt-5 border-t border-coffee-soft">
-          <div class="flex items-center justify-between mb-3 px-1">
-            <span class="text-[11px] uppercase tracking-[0.2em] font-bold text-olive">Фильтры обзоров</span>
+        <div class="flex items-center justify-between pb-5 border-b border-coffee-soft">
+          <div>
+            <div class="font-serif text-2xl font-bold tracking-[0.14em]">TIMELESS</div>
+            <div class="text-[10px] uppercase tracking-[0.22em] text-olive font-semibold">Меню и фильтры</div>
           </div>
-    <!-- HERO SWIPE SLIDER (Visible on "Обзоры" without active filters) -->
-    <section id="heroSection" class="pt-5 sm:pt-7 pb-8">
-      <div class="flex items-end justify-between mb-3.5">
-        <div>
-          <span class="text-[11px] uppercase tracking-[0.2em] font-bold text-olive">Главное в номере</span>
-          <h1 class="font-serif text-3xl sm:text-4xl font-bold leading-tight mt-0.5">Выбор редакции</h1>
+          <button type="button" onclick="closeDrawer()" aria-label="Закрыть меню" class="w-10 h-10 rounded-full border border-coffee-mid flex items-center justify-center hover:bg-coffee hover:text-creamLight transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
         </div>
 
         <!-- Section 1: Разделы -->
@@ -168,10 +167,10 @@
           </ul>
         </div>
 
-        <!-- Section 2: Фильтры каталога -->
+        <!-- Section 2: Фильтры обзоров -->
         <div class="mt-6 pt-5 border-t border-coffee-soft">
           <div class="flex items-center justify-between mb-3 px-1">
-            <span class="text-[11px] uppercase tracking-[0.2em] font-bold text-olive">Фильтры каталога</span>
+            <span class="text-[11px] uppercase tracking-[0.2em] font-bold text-olive">Фильтры обзоров</span>
           </div>
 
           <!-- Sub-group: Рубрика -->
@@ -225,12 +224,12 @@
   <!-- ==================== MAIN CONTENT ==================== -->
   <main id="top" class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 pb-16">
 
-    <!-- HERO SWIPE SLIDER (Visible on "Каталог" without active filters) -->
+    <!-- HERO SWIPE SLIDER (Visible on "Обзоры" without active filters) -->
     <section id="heroSection" class="pt-5 sm:pt-7 pb-8">
       <div class="flex items-end justify-between mb-3.5">
         <div>
           <span class="text-[11px] uppercase tracking-[0.2em] font-bold text-olive">Главное в номере</span>
-          <h1 class="font-serif text-3xl sm:text-4xl font-bold leading-tight mt-0.5">Часовая витрина</h1>
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold leading-tight mt-0.5">Выбор редакции</h1>
         </div>
         <div class="flex items-center gap-2">
           <button id="heroPrev" type="button" aria-label="Предыдущий слайд" class="w-10 h-10 rounded-full border border-coffee-mid bg-creamLight flex items-center justify-center hover:bg-coffee hover:text-creamLight transition-colors active:scale-95">
@@ -362,9 +361,10 @@
       { id: 'about', label: 'О нас', count: null },
     ];
 
+    // Счётчики для спецпроектов вычисляются динамически из массивов FACTORIES и COMPARISONS
     const SPECIAL_NAV = [
-      { id: 'factories', label: 'История заводов', count: '4' },
-      { id: 'compare', label: 'Сравнение новых и старых часов', count: '3' },
+      { id: 'factories', label: 'История заводов', count: null },
+      { id: 'compare', label: 'Сравнение новых и старых часов', count: null },
     ];
 
     const RUBRIC_FILTERS = [
@@ -605,7 +605,7 @@
           'Прозрачная задняя крышка с открытым винтажным механизмом ручного завода',
         ],
         specs: [
-          { label: 'Механизм', value: 'Винтажный механический калибр с ручным заводом (18 камней)' },
+          { label: 'Механизм', value: 'Винтажный механический калибр с ручным заводом' },
           { label: 'Индикация', value: 'Центральные часовая и минутная стрелки, малая секунда на «6 часах»' },
           { label: 'Корпус', value: 'Современный полированный корпус из нержавеющей стали' },
           { label: 'Задняя крышка', value: 'Прозрачная (демонстрирует работу механизма)' },
@@ -661,22 +661,6 @@
         highlights: ['Калибр 2809А («Волна»)', 'Водозащита 200 м собственной конструкции', 'Полный цикл производства механизмов'],
       },
       {
-        id: 'raketa',
-        name: 'Петродворцовый часовой завод «Ракета»',
-        founded: '1721 год • Петергоф',
-        badge: 'Старейшее предприятие России',
-        summary: 'Основанный Петром I как гранильная фабрика, завод в XX веке выпустил миллионы надёжных калибров 2609.НА и прославился лаконичными моделями в стиле «Милитари», «Вечным календарём» и полярными 24-часовыми часами.',
-        highlights: ['Собственное производство спиралей баланса', '24-часовые часы для полярников', 'Надёжный калибр 2609.НА и дизайн 1970–80-х'],
-      },
-      {
-        id: 'slava',
-        name: 'Второй Московский часовой завод «Слава»',
-        founded: '1924 год • Москва',
-        badge: 'Инженерия двух барабанов',
-        summary: 'Подарил стране семейство калибров 24xx с двумя заводными барабанами — редкое решение для массовых часов, обеспечивавшее стабильный крутящий момент и высокий запас хода.',
-        highlights: ['Два заводных барабана в калибре 2428', 'Мгновенный двойной календарь', 'Культовые корпуса «телевизор» и «холодильник»'],
-      },
-      {
         id: 'chaika-uglich',
         name: 'Угличский часовой завод «Чайка»',
         founded: '1937 год • Углич',
@@ -684,46 +668,46 @@
         summary: 'Уникальная специализация на сверхмалых женских калибрах (включая 1601А) и ювелирных часах-браслетах с ростовской финифтью, сканью и секретными откидными крышками.',
         highlights: ['Калибр 1601А на 17 камнях', 'Ручная эмалевая роспись (финифть)', 'Часы-кулоны, кольца и браслеты'],
       },
+      {
+        id: 'raketa',
+        name: 'Петродворцовый часовой завод «Ракета»',
+        founded: '1721 год • Петергоф',
+        badge: 'Гранильная фабрика → ТТК-1 → ПЧЗ',
+        paragraphs: [
+          'История Петродворцового часового завода начинается вовсе не с часов. В 1721 году Пётр I основал в Петергофе гранильную фабрику, где шлифовали яшму, малахит и другие самоцветы для дворцовых интерьеров. Это было место, где камень превращался в искусство. После революции предприятие сменило профиль и стало Первым государственным заводом точных технических камней (ТТК-1). Здесь делали рубиновые опоры для механизмов всей страны - без этих крошечных камней не могла работать ни одна часовая фабрика СССР.',
+          'Во время войны производство переживало не лучшие времена, но уже в послевоенные годы завод начал набирать обороты. В 1949 году здесь освоили выпуск наручных часов «Победа», а в 1954 году предприятие получило собственное имя - Петродворцовый часовой завод.',
+          'В 1962 году его продукция официально получила марку «Ракета». Название было выбрано не случайно: страна только что отправила человека в космос, и слово «ракета» звучало как синоним прогресса и скорости. С этого момента завод стал одним из флагманов советского часового производства.',
+        ],
+      },
+      {
+        id: 'molniya',
+        name: 'Челябинский часовой завод «Молния»',
+        founded: '17 ноября 1947 года • Челябинск',
+        badge: 'Завод № 834 • 36-й калибр',
+        paragraphs: [
+          'История Челябинского часового завода «Молния» берёт начало в событиях Великой Отечественной войны. Осенью 1941 года Первый Московский часовой завод был эвакуирован на Урал, в город Златоуст. Вместе с оборудованием прибыли квалифицированные рабочие и инженерно-технические специалисты. В кратчайшие сроки на новом месте организовали выпуск продукции для нужд фронта: авиационных, танковых, водолазных и командирских часов, а также других приборов точной механики.',
+          'После окончания войны встал вопрос о восстановлении и расширении отечественного производства часов. Важным этапом стало постановление Государственного комитета обороны СССР № 8151с «Об увеличении производства и улучшении качества карманных и наручных часов», подписанное Иосифом Сталиным 19 апреля 1945 года. Документ предусматривал строительство в Челябинске нового часового предприятия — завода № 834. На нём планировалось организовать выпуск карманных часов нового 36-го калибра под маркой «Молния».',
+          'Для создания производства в Челябинск направили часть оборудования и специалистов, ранее работавших в Златоусте. Первая очередь предприятия вошла в эксплуатацию 17 ноября 1947 года. И эта дата считается днём основания Челябинского часового завода «Молния».',
+          'Одним из главных направлений его гражданского производства стали карманные часы 36-го калибра. Именно эта продукция впоследствии получила широкую известность и стала одной из наиболее узнаваемых моделей завода.',
+        ],
+      },
     ];
 
+    // Единственное сравнение строго по файлу амфибия.csv
     const COMPARISONS = [
       {
-        id: 'cmp-amfibiya',
-        title: 'Амфибия СССР (1980-е) vs Амфибия «Пузырь» 2416Б',
+        id: 'cmp-amfibiya-puzyr',
+        title: 'Советская «Амфибия Пузырь» vs Современная «Амфибия Пузырь»',
         factory: 'ЧЧЗ «Восток»',
-        verdict: 'Инженерный принцип герметичности не изменился за полвека: современная модель сохранила купольное стекло и прижимное кольцо, но добавила автоподзавод на 31 камне и улучшенную читаемость.',
+        headers: ['Параметр', 'Советская «Амфибия Пузырь»', 'Современная «Амфибия Пузырь»'],
         rows: [
-          ['Калибр', '2409 / 2414 (ручной завод, 17 камней)', '2416Б (автоподзавод, 31 камень)'],
+          ['Механизм', 'Восток 2416Б, 21 камень', 'Восток 2416Б, 31 камень'],
+          ['Запас хода', 'Не указан (стандарт ~31 час)', 'Не менее 31 часа'],
+          ['Точность', 'Не указана (после обслуживания «уверенный ход»)', '−20…+60 сек/сутки'],
           ['Водозащита', '200 м (20 АТМ)', '200 м (20 АТМ)'],
-          ['Безель', 'Хромированная латунь, двусторонний', 'Чёрная вставка с контрастной шкалой 10–50'],
-          ['Люминофор', 'Классический состав 1980-х', 'Современный яркий люминофор на метках и стрелках'],
-          ['Ремешок', 'Металлический штампованный браслет', 'Натуральная чёрная кожа с белой строчкой'],
-        ],
-      },
-      {
-        id: 'cmp-komandirskie',
-        title: 'Командирские 2415.12 vs Командирские 2426.12 GMT',
-        factory: 'ЧЧЗ «Восток»',
-        verdict: 'Обе модели построены на единой выносливой архитектуре с боковой секундой, но 2426.12 превращает классику в полноценный дорожный инструмент с двумя часовыми поясами и двойным запасом водозащиты.',
-        rows: [
-          ['Калибр', '2415.12 (31 камень)', '2426.12 (32 камня, GMT)'],
-          ['Суточная индикация', 'Внутренняя 24-часовая разметка', 'Отдельная красная 24-часовая стрелка + 24-ч безель'],
-          ['Водозащита', '10 АТМ (100 м)', '20 АТМ (200 м)'],
-          ['Запас хода', 'Не менее 33 часов', 'Не менее 31 часа'],
-          ['Характер', 'Городская классика на каждый день', 'Путешествия, командировки и экспедиции'],
-        ],
-      },
-      {
-        id: 'cmp-dress',
-        title: 'Слава 2428 (СССР) vs Кристалл в современном корпусе',
-        factory: 'Винтажная классика и реставрация',
-        verdict: 'Советская «Слава» — цельный серийный экземпляр 1980-х с двойным календарём и двумя барабанами, тогда как «Кристалл в современном корпусе» дарит вторую жизнь винтажной механике с малой секундой в новом стальном корпусе с прозрачной крышкой.',
-        rows: [
-          ['Тип завода', 'Ручной завод (26 камней, 2 барабана)', 'Ручной завод (винтажный калибр на 18 камнях)'],
-          ['Главный акцент', 'Двойной календарь на кириллице', 'Малая секундная стрелка на «6 часах» и прозрачная крышка'],
-          ['Циферблат', 'Серебристый с прямыми арабскими цифрами', 'Белый с курсивными арабскими цифрами'],
-          ['Корпус', 'Хромированный со стальной крышкой', 'Современная нержавеющая сталь, прозрачная крышка'],
-          ['Ремешок', 'Дымчато-серая кожа ручной работы', 'Коричневая кожа с контрастной строчкой'],
+          ['Корпус', 'Нержавеющая сталь, круглая форма', 'Нержавеющая сталь, специальная обработка'],
+          ['Циферблат', 'Тёмно-синий, металлическая фактура, водолаз + пузыри', 'Глубокий чёрный, изображение водолаза'],
+          ['Календарь', 'Одинарный календарь на 3 часах', 'Мгновенный календарь на 3 часах'],
         ],
       },
     ];
@@ -1289,7 +1273,7 @@
           </svg>`;
       }
 
-      const isLightDial = palette.dial === '#EBEAE2' || palette.dial === '#F3EFE0';
+      const isLightDial = palette.dial === '#EBEAE2' || palette.dial === '#F3EFE0' || palette.dial === '#F6F5F0';
       const numColor = isLightDial ? '#2F1B1A' : '#F4F4EE';
       return `
         <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
@@ -1595,6 +1579,7 @@
       const specialEl = document.getElementById('drawerSpecialList');
       specialEl.innerHTML = SPECIAL_NAV.map(item => {
         const isActive = activeSection === item.id;
+        const dynCount = item.id === 'factories' ? FACTORIES.length : COMPARISONS.length;
         return `
           <li>
             <button
@@ -1607,7 +1592,7 @@
               }"
             >
               <span>${item.label}</span>
-              <span class="text-xs px-2 py-0.5 rounded-full ${isActive ? 'bg-cream/20 text-cream' : 'bg-coffee/10 text-coffee/70'}">${item.count}</span>
+              <span class="text-xs px-2 py-0.5 rounded-full ${isActive ? 'bg-cream/20 text-cream' : 'bg-coffee/10 text-coffee/70'}">${dynCount}</span>
             </button>
           </li>
         `;
@@ -1878,19 +1863,19 @@
             <section class="mt-14 grid grid-cols-1 md:grid-cols-2 gap-6">
               <div onclick="setActiveSection('factories')" class="cursor-pointer bg-creamLight rounded-3xl border border-coffee-soft p-6 sm:p-8 hover:border-burgundy transition-colors flex flex-col justify-between">
                 <div>
-                  <span class="text-[11px] uppercase tracking-[0.2em] font-bold text-olive">Спецпроект · 4 мануфактуры</span>
+                  <span class="text-[11px] uppercase tracking-[0.2em] font-bold text-olive">Спецпроект · ${FACTORIES.length} мануфактуры</span>
                   <h3 class="font-serif text-3xl font-bold mt-1.5">История заводов</h3>
-                  <p class="text-sm text-coffee/80 mt-2 leading-relaxed">Хроники Чистополя, Петергофа, 2-го МЧЗ «Слава» и Углича: как создавались легендарные отечественные калибры.</p>
+                  <p class="text-sm text-coffee/80 mt-2 leading-relaxed">Хроники Чистополя, Петергофа, Углича и Челябинска: как создавались легендарные отечественные калибры.</p>
                 </div>
                 <div class="mt-5 text-xs font-bold uppercase tracking-wider text-burgundy">Открыть хроники →</div>
               </div>
               <div onclick="setActiveSection('compare')" class="cursor-pointer bg-creamLight rounded-3xl border border-coffee-soft p-6 sm:p-8 hover:border-burgundy transition-colors flex flex-col justify-between">
                 <div>
-                  <span class="text-[11px] uppercase tracking-[0.2em] font-bold text-olive">Спецпроект · 3 разбора</span>
+                  <span class="text-[11px] uppercase tracking-[0.2em] font-bold text-olive">Спецпроект · ${COMPARISONS.length === 1 ? '1 разбор' : (COMPARISONS.length === 0 ? 'Обновляется' : `${COMPARISONS.length} разбора`)}</span>
                   <h3 class="font-serif text-3xl font-bold mt-1.5">Сравнение новых и старых часов</h3>
-                  <p class="text-sm text-coffee/80 mt-2 leading-relaxed">Таблицы и выводы редакции: что изменилось в механизмах, корпусах и материалах спустя десятилетия.</p>
+                  <p class="text-sm text-coffee/80 mt-2 leading-relaxed">Наглядная таблица сравнения характеристик и особенностей моделей «Амфибия».</p>
                 </div>
-                <div class="mt-5 text-xs font-bold uppercase tracking-wider text-burgundy">Смотреть таблицы →</div>
+                <div class="mt-5 text-xs font-bold uppercase tracking-wider text-burgundy">Смотреть таблицу →</div>
               </div>
             </section>
           ` : ''}
@@ -1951,14 +1936,22 @@
               ${FACTORIES.map(f => `
                 <div class="bg-creamLight rounded-3xl border border-coffee-soft p-6 sm:p-8 flex flex-col justify-between">
                   <div>
-                    <span class="inline-block px-3 py-0.5 rounded-full bg-olive/15 text-olive text-[11px] font-bold uppercase tracking-wider">${f.badge}</span>
+                    ${f.badge ? `<span class="inline-block px-3 py-0.5 rounded-full bg-olive/15 text-olive text-[11px] font-bold uppercase tracking-wider">${f.badge}</span>` : ''}
                     <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-3 text-coffee">${f.name}</h2>
                     <div class="text-xs font-semibold text-burgundy mt-1">${f.founded}</div>
-                    <p class="text-sm text-coffee/85 mt-3 leading-relaxed">${f.summary}</p>
+                    ${f.paragraphs && f.paragraphs.length ? `
+                      <div class="mt-3 space-y-3 text-sm text-coffee/85 leading-relaxed">
+                        ${f.paragraphs.map(p => `<p>${p}</p>`).join('')}
+                      </div>
+                    ` : `
+                      <p class="text-sm text-coffee/85 mt-3 leading-relaxed">${f.summary}</p>
+                    `}
                   </div>
-                  <ul class="mt-5 pt-4 border-t border-coffee-soft space-y-1.5 text-xs text-coffee/80">
-                    ${f.highlights.map(h => `<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-burgundy shrink-0"></span><span>${h}</span></li>`).join('')}
-                  </ul>
+                  ${f.highlights && f.highlights.length ? `
+                    <ul class="mt-5 pt-4 border-t border-coffee-soft space-y-1.5 text-xs text-coffee/80">
+                      ${f.highlights.map(h => `<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-burgundy shrink-0"></span><span>${h}</span></li>`).join('')}
+                    </ul>
+                  ` : ''}
                 </div>
               `).join('')}
             </div>
@@ -1974,41 +1967,52 @@
             <div>
               <span class="text-xs font-bold uppercase tracking-[0.2em] text-olive">Спецпроект TIMELESS</span>
               <h1 class="font-serif text-3xl sm:text-4xl font-bold mt-1">Сравнение новых и старых часов</h1>
-              <p class="text-sm text-coffee/80 mt-1">Разбираем эволюцию механизмов, материалов и эстетики в наглядных таблицах.</p>
+              <p class="text-sm text-coffee/80 mt-1">Разбираем эволюцию механизмов, материалов и эстетики в сравнительной таблице.</p>
             </div>
-            <div class="space-y-6">
-              ${COMPARISONS.map(c => `
-                <div class="bg-creamLight rounded-3xl border border-coffee-soft p-5 sm:p-8">
-                  <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-coffee">${c.title}</h2>
-                    <span class="text-xs font-bold px-3 py-1 rounded-full bg-coffee text-cream">${c.factory}</span>
-                  </div>
-                  <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                      <thead>
-                        <tr class="border-b border-coffee-mid text-olive uppercase tracking-wider text-[11px]">
-                          <th class="py-2.5 pr-4">Параметр</th>
-                          <th class="py-2.5 px-4">Модель А</th>
-                          <th class="py-2.5 pl-4">Модель Б</th>
-                        </tr>
-                      </thead>
-                      <tbody class="divide-y border-coffee-soft">
-                        ${c.rows.map(r => `
-                          <tr class="border-coffee-soft">
-                            <td class="py-3 pr-4 font-bold text-coffee">${r[0]}</td>
-                            <td class="py-3 px-4 text-coffee/85">${r[1]}</td>
-                            <td class="py-3 pl-4 text-coffee/85">${r[2]}</td>
-                          </tr>
-                        `).join('')}
-                      </tbody>
-                    </table>
-                  </div>
-                  <div class="mt-4 p-4 rounded-2xl bg-cream text-xs sm:text-sm text-coffee/90 leading-relaxed">
-                    <strong class="text-burgundy">Вывод редакции:</strong> ${c.verdict}
-                  </div>
-                </div>
-              `).join('')}
-            </div>
+            ${COMPARISONS.length === 0 ? `
+              <div class="bg-creamLight rounded-3xl border border-coffee-soft p-8 sm:p-10 text-center">
+                <span class="inline-block px-3 py-0.5 rounded-full bg-olive/15 text-olive text-[11px] font-bold uppercase tracking-wider">Ожидаем данные</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-coffee mt-3">Таблица сравнения готовится к публикации</h2>
+                <p class="text-sm text-coffee/75 mt-2 max-w-xl mx-auto leading-relaxed">
+                  Прежние сравнения удалены. Как только будет добавлено содержимое файла <strong>амфибия.csv</strong>, здесь появится единственная таблица сравнения.
+                </p>
+              </div>
+            ` : `
+              <div class="space-y-6">
+                ${COMPARISONS.map(c => {
+                  const headers = c.headers || ['Параметр', 'Модель А', 'Модель Б'];
+                  return `
+                    <div class="bg-creamLight rounded-3xl border border-coffee-soft p-5 sm:p-8">
+                      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-coffee">${c.title}</h2>
+                        ${c.factory ? `<span class="text-xs font-bold px-3 py-1 rounded-full bg-coffee text-cream">${c.factory}</span>` : ''}
+                      </div>
+                      <div class="overflow-x-auto">
+                        <table class="w-full min-w-[520px] text-left border-collapse text-xs sm:text-sm">
+                          <thead>
+                            <tr class="border-b border-coffee-mid text-olive uppercase tracking-wider text-[11px]">
+                              ${headers.map((h, i) => `<th class="py-2.5 ${i === 0 ? 'pr-4' : (i === headers.length - 1 ? 'pl-4' : 'px-4')}">${h}</th>`).join('')}
+                            </tr>
+                          </thead>
+                          <tbody>
+                            ${c.rows.map(r => `
+                              <tr class="border-b border-coffee-soft last:border-b-0">
+                                ${r.map((cell, i) => `<td class="py-3 ${i === 0 ? 'pr-4 font-bold text-coffee' : (i === r.length - 1 ? 'pl-4 text-coffee/85' : 'px-4 text-coffee/85')}">${cell}</td>`).join('')}
+                              </tr>
+                            `).join('')}
+                          </tbody>
+                        </table>
+                      </div>
+                      ${c.verdict ? `
+                        <div class="mt-4 p-4 rounded-2xl bg-cream text-xs sm:text-sm text-coffee/90 leading-relaxed">
+                          <strong class="text-burgundy">Вывод редакции:</strong> ${c.verdict}
+                        </div>
+                      ` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
           </section>
         `;
         return;
